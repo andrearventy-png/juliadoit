@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JuliaDoIt — Фотозоны, фонтаны из шаров и декор в Омске</title>
+  <meta name="description" content="Студия декора и воздушных шаров JuliaDoIt в Омске: фотозоны к праздникам, фонтаны из шаров, оформление мероприятий и декорации для фотосессий." />
+
+  <!-- Google Fonts с display=swap и надёжными системными fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            linen: '#F2ECE1',
+            card: '#FDFBF7',
+            borderWarm: 'rgba(179,143,87,0.28)',
+            borderSolid: '#E5DCCD',
+            gold: '#B38F57',
+            goldHover: '#987744',
+            goldSoft: '#EFE5D3',
+            goldLight: '#C9A974',
+            espresso: '#2B2621',
+            taupe: '#6E655B',
+            footerBg: '#1D1916',
+            footerText: '#F5EFE6',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', '"Times New Roman"', 'serif'],
+            sans: ['"Manrope"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-ivory: #FAF7F2;
+      --bg-linen: #F2ECE1;
+      --bg-card: #FDFBF7;
+      --gold: #B38F57;
+      --gold-hover: #987744;
+      --espresso: #2B2621;
+      --taupe: #6E655B;
+      --border-solid: #E5DCCD;
+    }
+
+    html {
+      background-color: var(--bg-ivory);
+      color: var(--espresso);
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-ivory);
+      color: var(--espresso);
+      overflow-x: clip;
+    }
+
+    /* Тонкий скроллбар */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D9CBB5; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B38F57; }
+
+    /* Вкладки фильтра портфолио */
+    .filter-tab {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .filter-tab::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -6px;
+      height: 1.5px;
+      background-color: #B38F57;
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+    .filter-tab.active { color: #2B2621; font-weight: 500; }
+    .filter-tab.active::after { transform: scaleX(1); }
+
+    /* Аккордеон FAQ */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item.open .faq-content { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-icon { transition: transform 0.25s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* Арочная рамка Hero */
+    .hero-arch { border-radius: 9999px 9999px 22px 22px; }
+
+    /* Деликатный hover на карточках портфолио */
+    .portfolio-card .portfolio-visual {
+      transition: transform 0.5s ease;
+    }
+    .portfolio-card:hover .portfolio-visual { transform: scale(1.03); }
+
+    /* Фактура фона */
+    .linen-texture {
+      background-image: radial-gradient(rgba(179, 143, 87, 0.08) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      display: none;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    /* Toast */
+    #toast {
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    /* Золотой фокус */
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #B38F57 !important;
+      box-shadow: 0 0 0 3px rgba(179, 143, 87, 0.14);
+    }
+
+    .brand-circle-header {
+      border: 1px solid rgba(179, 143, 87, 0.42);
+      background: #FFFFFF;
+    }
+    .brand-circle-footer {
+      border: 1px solid rgba(201, 169, 116, 0.5);
+      background: #FFFFFF;
+    }
+    .dropzone-active {
+      border-color: #B38F57 !important;
+      background-color: rgba(239, 229, 211, 0.5) !important;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-espresso selection:bg-goldSoft selection:text-espresso">
+
+  <!-- ==================== 1. ЛИПКАЯ ШАПКА ==================== -->
+  <header id="site-header" class="sticky top-0 left-0 right-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-borderWarm transition-shadow duration-200">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 group shrink-0" aria-label="JuliaDoIt — на главную">
+        <div id="header-logo-slot" class="brand-circle-header w-[46px] h-[46px] sm:w-[52px] sm:h-[52px] rounded-full overflow-hidden shrink-0 shadow-[0_6px_18px_-10px_rgba(43,38,33,0.28)]">
+          <!-- Резервный inline SVG логотип виден мгновенно до запуска JS -->
+          <svg viewBox="0 0 400 400" class="w-full h-full block" role="img" aria-label="Логотип Julia DO IT">
+            <rect width="400" height="400" fill="#FFFFFF"/>
+            <path d="M 74 170 C 102 134, 134 106, 164 84 C 150 156, 126 280, 96 398" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 60 228 C 88 214, 122 204, 146 202" fill="none" stroke="#1E1A17" stroke-width="4.6" stroke-linecap="round"/>
+            <path d="M 146 202 C 142 222, 144 236, 156 236 C 166 236, 171 224, 172 208 C 170 224, 174 236, 184 236 C 194 236, 206 218, 214 198" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 214 198 C 236 144, 256 80, 264 28 C 268 18, 254 22, 246 46 C 228 104, 222 216, 220 328" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 254 198 C 250 216, 252 234, 264 234 C 271 234, 276 226, 280 214" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M 271 154 L 279 144" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M 310 206 C 304 194, 286 196, 282 214 C 278 232, 290 238, 300 232 C 308 226, 314 214, 316 202 C 314 218, 316 232, 326 234 C 340 236, 362 226, 388 222" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="204" y="274" text-anchor="end" font-family="'Manrope', sans-serif" font-weight="400" font-size="28" letter-spacing="4.5" fill="#1E1A17">DO</text>
+            <text x="236" y="274" text-anchor="start" font-family="'Manrope', sans-serif" font-weight="400" font-size="28" letter-spacing="4.5" fill="#1E1A17">IT</text>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif text-[21px] sm:text-[23px] tracking-wide text-espresso leading-none">JuliaDoIt</div>
+          <div class="text-[9.5px] sm:text-[10px] uppercase tracking-[0.2em] text-taupe mt-1">ОМСК</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] tracking-wide text-taupe">
+        <a href="#portfolio" class="hover:text-espresso transition-colors">Портфолио</a>
+        <a href="#services" class="hover:text-espresso transition-colors">Услуги</a>
+        <a href="#occasions" class="hover:text-espresso transition-colors">Поводы</a>
+        <a href="#delivery" class="hover:text-espresso transition-colors">Доставка</a>
+        <a href="#reviews" class="hover:text-espresso transition-colors">Отзывы</a>
+        <a href="#faq" class="hover:text-espresso transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="#brief" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-espresso text-ivory text-[12px] tracking-[0.08em] uppercase font-medium hover:bg-gold transition-colors">
+          Рассчитать проект
+        </a>
+        <button id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" class="lg:hidden w-11 h-11 rounded-full border border-borderSolid bg-card flex items-center justify-center text-espresso hover:border-gold transition-colors">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h11"/>
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-ivory border-b border-borderSolid shadow-xl">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col gap-3 text-[15px] text-espresso">
+        <a href="#portfolio" class="mobile-nav-link py-2 border-b border-borderSolid/60">Портфолио</a>
+        <a href="#services" class="mobile-nav-link py-2 border-b border-borderSolid/60">Услуги</a>
+        <a href="#occasions" class="mobile-nav-link py-2 border-b border-borderSolid/60">Поводы</a>
+        <a href="#delivery" class="mobile-nav-link py-2 border-b border-borderSolid/60">Доставка</a>
+        <a href="#reviews" class="mobile-nav-link py-2 border-b border-borderSolid/60">Отзывы</a>
+        <a href="#faq" class="mobile-nav-link py-2 border-b border-borderSolid/60">FAQ</a>
+        <div class="pt-2 flex flex-col gap-2.5">
+          <a href="#brief" class="mobile-nav-link w-full text-center py-3.5 rounded-full bg-espresso text-ivory text-[12px] tracking-[0.1em] uppercase font-medium">
+            Рассчитать проект
+          </a>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" data-open-max="true" class="py-3 rounded-full border border-gold/55 bg-goldSoft/45 text-espresso text-[12.5px] font-medium">
+              MAX
+            </button>
+            <a data-phone-href href="tel:+79136732360" class="py-3 rounded-full border border-borderSolid bg-card text-center text-espresso text-[12.5px] font-medium">
+              Позвонить
+            </a>
+          </div>
+          <a data-phone-href href="tel:+79136732360" class="text-center text-xs text-taupe py-1" data-phone-text>+7 (913) 673-23-60</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. HERO ==================== -->
+    <section id="hero" class="relative pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 bg-ivory overflow-x-clip">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          <!-- Текст слева -->
+          <div class="lg:col-span-6">
+            <div class="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.2em] text-gold font-medium mb-6 px-3.5 py-1.5 rounded-full border border-borderWarm bg-card">
+              <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+              <span data-city-text>Омск</span> · <span data-handle-text>@julia_do_it_omsk</span>
+            </div>
+
+            <h1 class="font-serif text-[38px] sm:text-[50px] xl:text-[58px] leading-[1.08] font-normal text-espresso tracking-[-0.01em] mb-6">
+              Декор и воздушные шары с эстетикой <span class="italic text-goldHover">тихой роскоши</span> в Омске
+            </h1>
+
+            <p class="text-[15px] sm:text-[16px] leading-[1.78] text-taupe max-w-xl mb-8 font-light">
+              Создаём фотозоны к праздникам, гелиевые фонтаны из шаров, визуальное оформление мероприятий и декорации для студийных, семейных и имиджевых фотосессий.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 mb-8">
+              <a href="#brief" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.12em] font-medium hover:bg-gold transition-colors shadow-sm">
+                Рассчитать проект
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+              </a>
+              <a href="#portfolio" class="inline-flex items-center justify-center px-7 py-4 rounded-full border border-espresso/25 bg-card text-espresso text-[12px] uppercase tracking-[0.12em] font-medium hover:border-gold hover:text-goldHover transition-colors">
+                Смотреть портфолио
+              </a>
+            </div>
+
+            <!-- Компактная полоса быстрой связи -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-6 border-t border-borderSolid text-[13px]">
+              <a data-phone-href href="tel:+79136732360" data-phone-text class="px-4 py-2 rounded-full bg-card border border-borderWarm text-espresso font-medium hover:border-gold transition-colors">+7 (913) 673-23-60</a>
+              <button type="button" data-open-max="true" class="px-4 py-2 rounded-full bg-goldSoft/65 border border-gold/40 text-espresso font-medium hover:bg-goldSoft transition-colors">
+                MAX · +7 (913) 673-23-60
+              </button>
+              <a data-social-link="vkUrl" data-social-name="ВКонтакте" href="https://vk.com/julia_do_it_omsk" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-card border border-borderSolid text-taupe hover:text-espresso hover:border-gold transition-colors">
+                ВКонтакте
+              </a>
+            </div>
+          </div>
+
+          <!-- Арочная SVG-композиция справа -->
+          <div class="lg:col-span-6 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-[440px]">
+              <div class="absolute -inset-2.5 hero-arch border border-gold/35 pointer-events-none hidden sm:block"></div>
+              <div class="hero-arch overflow-hidden bg-linen border border-borderWarm shadow-[0_24px_60px_-24px_rgba(43,38,33,0.2)] relative aspect-[4/5]">
+                <svg viewBox="0 0 440 550" class="w-full h-full block" role="img" aria-label="Кремово-золотая фотозона с аркой и шарами JuliaDoIt">
+                  <defs>
+                    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F7F1E7"/><stop offset="55%" stop-color="#EFE5D5"/><stop offset="100%" stop-color="#E3D4BD"/>
+                    </linearGradient>
+                    <linearGradient id="heroFloor" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#E6D9C5"/><stop offset="100%" stop-color="#D9C9B2"/>
+                    </linearGradient>
+                    <linearGradient id="heroArchPanel" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FDFBF7"/><stop offset="100%" stop-color="#F1E8DA"/>
+                    </linearGradient>
+                    <radialGradient id="hbCream" cx="34%" cy="28%" r="72%">
+                      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="48%" stop-color="#F6EFE3"/><stop offset="100%" stop-color="#D8C7B0"/>
+                    </radialGradient>
+                    <radialGradient id="hbSand" cx="34%" cy="28%" r="72%">
+                      <stop offset="0%" stop-color="#F4E7D5"/><stop offset="52%" stop-color="#D7BE9F"/><stop offset="100%" stop-color="#A68B6B"/>
+                    </radialGradient>
+                    <radialGradient id="hbGold" cx="32%" cy="26%" r="72%">
+                      <stop offset="0%" stop-color="#FFF2CF"/><stop offset="30%" stop-color="#DFBC7A"/><stop offset="72%" stop-color="#B38F57"/><stop offset="100%" stop-color="#6F532A"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="440" height="550" fill="url(#heroBg)"/>
+                  <rect x="0" y="446" width="440" height="104" fill="url(#heroFloor)"/>
+                  <line x1="0" y1="446" x2="440" y2="446" stroke="#D5C4AA" stroke-width="1"/>
+                  <ellipse cx="215" cy="462" rx="165" ry="18" fill="#52412F" opacity="0.09"/>
+                  <!-- Арочная фотозона -->
+                  <path d="M104 448 L104 206 C104 126 148 92 206 92 C264 92 308 126 308 206 L308 448 Z" fill="url(#heroArchPanel)" stroke="#DFD1BA" stroke-width="1.2"/>
+                  <path d="M118 440 L118 212 C118 142 156 108 206 108 C256 108 294 142 294 212 L294 440" fill="none" stroke="#B38F57" stroke-width="1" opacity="0.65"/>
+                  <path d="M238 448 L238 270 C238 228 266 202 302 202 C338 202 366 228 366 270 L366 448 Z" fill="#EFE4D2" stroke="#D8C7AE" stroke-width="1"/>
+                  <text x="206" y="218" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="38" fill="#8C6E42">Happy Day</text>
+                  <line x1="172" y1="233" x2="240" y2="233" stroke="#C9A974" stroke-width="1" opacity="0.8"/>
+                  <text x="206" y="251" text-anchor="middle" font-family="'Manrope', sans-serif" font-size="8.2" letter-spacing="3" fill="#8A7A68">JULIA DO IT</text>
+                  <!-- Тумба-цилиндр -->
+                  <rect x="70" y="378" width="60" height="74" rx="4" fill="#F8F3EB" stroke="#E0D2BC" stroke-width="1"/>
+                  <ellipse cx="100" cy="378" rx="30" ry="7" fill="#FFFFFF" stroke="#E5D9C6" stroke-width="1"/>
+                  <ellipse cx="100" cy="452" rx="30" ry="6" fill="#E8DCC8"/>
+                  <!-- Гирлянда шаров -->
+                  <circle cx="102" cy="194" r="28" fill="url(#hbCream)"/>
+                  <circle cx="82" cy="230" r="34" fill="url(#hbSand)"/>
+                  <circle cx="120" cy="240" r="22" fill="url(#hbGold)"/>
+                  <circle cx="72" cy="280" r="30" fill="url(#hbCream)"/>
+                  <circle cx="110" cy="286" r="38" fill="url(#hbSand)"/>
+                  <circle cx="148" cy="316" r="20" fill="url(#hbGold)"/>
+                  <circle cx="78" cy="336" r="32" fill="url(#hbCream)"/>
+                  <circle cx="124" cy="340" r="25" fill="url(#hbSand)"/>
+                  <circle cx="88" cy="374" r="17" fill="url(#hbGold)"/>
+                  <!-- Фонтан справа -->
+                  <path d="M368 444 Q362 370 352 268" fill="none" stroke="#B38F57" stroke-width="1"/>
+                  <path d="M368 444 Q370 340 374 214" fill="none" stroke="#B38F57" stroke-width="1"/>
+                  <path d="M368 444 Q378 360 392 258" fill="none" stroke="#B38F57" stroke-width="1"/>
+                  <rect x="356" y="438" width="24" height="16" rx="4" fill="#EFE4D1" stroke="#C9A974" stroke-width="1"/>
+                  <circle cx="352" cy="256" r="22" fill="url(#hbCream)"/>
+                  <circle cx="392" cy="248" r="21" fill="url(#hbSand)"/>
+                  <circle cx="374" cy="206" r="26" fill="url(#hbGold)"/>
+                  <circle cx="372" cy="284" r="18" fill="url(#hbCream)"/>
+                  <!-- Нижние шары -->
+                  <circle cx="156" cy="438" r="20" fill="url(#hbSand)"/>
+                  <circle cx="268" cy="432" r="18" fill="url(#hbGold)"/>
+                  <!-- Золотые звёзды -->
+                  <g fill="#B38F57" opacity="0.65">
+                    <path d="M276 146 L278 152 L284 154 L278 156 L276 162 L274 156 L268 154 L274 152 Z"/>
+                    <path d="M180 350 L181.5 354.5 L186 356 L181.5 357.5 L180 362 L178.5 357.5 L174 356 L178.5 354.5 Z"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="hidden sm:flex items-center gap-3.5 bg-card border border-borderWarm rounded-full px-5 py-3 shadow-[0_14px_30px_-14px_rgba(43,38,33,0.18)] absolute -bottom-5 -left-6">
+                <div class="flex -space-x-1.5">
+                  <span class="w-4 h-4 rounded-full bg-[#FAF5EC] border border-[#DFD2BE]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#EFE4D1] border border-[#D8C7AF]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#D8C0A2] border border-[#C3A784]"></span>
+                  <span class="w-4 h-4 rounded-full bg-[#B38F57] border border-[#967441]"></span>
+                </div>
+                <div class="text-[11px] text-taupe leading-tight">
+                  <span class="block text-espresso font-medium">Палитра «Тихая роскошь»</span>
+                  <span>фотозоны · шары · фотосессии</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ПОРТФОЛИО ==================== -->
+    <section id="portfolio" class="py-20 sm:py-24 bg-linen/60 border-y border-borderWarm">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-3">
+              <span class="w-7 h-[1px] bg-gold"></span>
+              Портфолио студии
+            </div>
+            <h2 class="font-serif text-[34px] sm:text-[46px] leading-[1.1] font-normal text-espresso">
+              Примеры наших работ
+            </h2>
+          </div>
+          <p class="text-[13.5px] text-taupe max-w-sm">
+            Нажмите на любую работу, чтобы рассмотреть детали и палитру или подставить её в бриф расчёта.
+          </p>
+        </div>
+
+        <!-- Вкладки фильтра -->
+        <div id="portfolio-tabs" class="flex flex-wrap items-center gap-x-6 gap-y-3 mb-9 pb-3 border-b border-borderSolid text-[13.5px] text-taupe" role="tablist" aria-label="Фильтр портфолио">
+          <!-- Генерируются JS -->
+        </div>
+
+        <!-- Сетка портфолио -->
+        <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+          <!-- Генерируется JS -->
+        </div>
+
+        <div id="portfolio-empty" class="hidden text-center py-14 px-6 bg-card border border-borderWarm rounded-3xl">
+          <div class="font-serif text-3xl text-espresso mb-2">В этом разделе пока нет работ</div>
+          <p class="text-[14px] text-taupe mb-6">Добавьте свои фотографии в Кабинете Юлии или выберите другой раздел.</p>
+          <button type="button" data-open-admin="true" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.1em] hover:bg-gold transition-colors">
+            Открыть Кабинет Юлии
+          </button>
+        </div>
+
+        <!-- Лаконичный призыв для Юлии -->
+        <div class="mt-12 text-center">
+          <button type="button" data-open-admin="true" class="inline-flex items-center gap-2 text-[13px] text-taupe hover:text-goldHover transition-colors underline underline-offset-4">
+            Добавить свои фото работ → Кабинет Юлии
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. УСЛУГИ (4 направления, без цен) ==================== -->
+    <section id="services" class="py-20 sm:py-24 bg-ivory">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-2xl mb-14">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-3">
+            <span class="w-7 h-[1px] bg-gold"></span>
+            Направления работы
+          </div>
+          <h2 class="font-serif text-[34px] sm:text-[46px] leading-[1.1] font-normal text-espresso mb-4">
+            Услуги студии
+          </h2>
+          <p class="text-[15px] text-taupe leading-relaxed">
+            Индивидуальный расчёт каждого проекта под вашу палитру, повод и площадку в Омске.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-card border border-borderWarm rounded-2xl p-7 flex flex-col justify-between hover:border-gold transition-all">
+            <div>
+              <div class="w-11 h-11 rounded-full bg-goldSoft/80 flex items-center justify-center text-goldHover mb-6">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 20V10a6 6 0 1112 0v10M4 20h16M9 20v-8a3 3 0 116 0v8"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[25px] text-espresso font-normal mb-3 leading-tight">Фотозоны к праздникам</h3>
+              <p class="text-[13.5px] leading-[1.7] text-taupe mb-6">
+                Пайетки, арки, баннеры с индивидуальными надписями, неоновые акценты, конструкции и монтаж под ключ.
+              </p>
+            </div>
+            <button type="button" data-service-preset="photozones" class="pt-4 border-t border-borderSolid/70 text-[12px] uppercase tracking-[0.12em] text-espresso font-medium hover:text-goldHover transition-colors text-left">
+              Рассчитать →
+            </button>
+          </article>
+
+          <article class="bg-card border border-borderWarm rounded-2xl p-7 flex flex-col justify-between hover:border-gold transition-all">
+            <div>
+              <div class="w-11 h-11 rounded-full bg-goldSoft/80 flex items-center justify-center text-goldHover mb-6">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12c-2.2 0-4-2-4-4.5S6.8 3 9 3s4 2 4 4.5S11.2 12 9 12zm6 1c-2.2 0-4-2-4-4.5S12.8 4 15 4s4 2 4 4.5S17.2 13 15 13z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l3 8m3-7l-3 7M9 20h6"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[25px] text-espresso font-normal mb-3 leading-tight">Фонтаны из шаров</h3>
+              <p class="text-[13.5px] leading-[1.7] text-taupe mb-6">
+                Гелиевые связки, хром, матовые и пастельные шары, фольгированные цифры и фигуры, композиции с надписями.
+              </p>
+            </div>
+            <button type="button" data-service-preset="balloons" class="pt-4 border-t border-borderSolid/70 text-[12px] uppercase tracking-[0.12em] text-espresso font-medium hover:text-goldHover transition-colors text-left">
+              Рассчитать →
+            </button>
+          </article>
+
+          <article class="bg-card border border-borderWarm rounded-2xl p-7 flex flex-col justify-between hover:border-gold transition-all">
+            <div>
+              <div class="w-11 h-11 rounded-full bg-goldSoft/80 flex items-center justify-center text-goldHover mb-6">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M6 19V7l6-3 6 3v12M10 19v-5h4v5"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[25px] text-espresso font-normal mb-3 leading-tight">Оформление мероприятий и праздников</h3>
+              <p class="text-[13.5px] leading-[1.7] text-taupe mb-6">
+                Визуальное оформление залов, входных групп, президиумов, сладких столов и выездных локаций под стиль события.
+              </p>
+            </div>
+            <button type="button" data-service-preset="events" class="pt-4 border-t border-borderSolid/70 text-[12px] uppercase tracking-[0.12em] text-espresso font-medium hover:text-goldHover transition-colors text-left">
+              Рассчитать →
+            </button>
+          </article>
+
+          <article class="bg-card border border-borderWarm rounded-2xl p-7 flex flex-col justify-between hover:border-gold transition-all">
+            <div>
+              <div class="w-11 h-11 rounded-full bg-goldSoft/80 flex items-center justify-center text-goldHover mb-6">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                  <rect x="3" y="6" width="18" height="12" rx="2"/>
+                  <circle cx="12" cy="12" r="3"/>
+                  <path stroke-linecap="round" d="M8 6l1.5-2h5L16 6"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-[25px] text-espresso font-normal mb-3 leading-tight">Фотосессии</h3>
+              <p class="text-[13.5px] leading-[1.7] text-taupe mb-6">
+                Декоративные зоны, шары и минималистичные фоны для студийных, семейных, беременных и имиджевых фотосессий.
+              </p>
+            </div>
+            <button type="button" data-service-preset="photoshoots" class="pt-4 border-t border-borderSolid/70 text-[12px] uppercase tracking-[0.12em] text-espresso font-medium hover:text-goldHover transition-colors text-left">
+              Рассчитать →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ПОВОДЫ ==================== -->
+    <section id="occasions" class="py-20 sm:py-24 bg-linen/60 border-y border-borderWarm linen-texture">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-3">
+            <span class="w-6 h-[1px] bg-gold"></span>Поводы<span class="w-6 h-[1px] bg-gold"></span>
+          </div>
+          <h2 class="font-serif text-[34px] sm:text-[46px] leading-[1.1] font-normal text-espresso">
+            Для каких событий к нам обращаются
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <button type="button" data-occasion-preset="Дни рождения и юбилеи" class="group bg-card border border-borderWarm rounded-2xl p-6 text-left hover:border-gold transition-all">
+            <div class="flex items-center justify-between mb-2"><span class="font-serif italic text-gold text-xl">01</span><span class="text-xs text-taupe group-hover:text-goldHover">В бриф →</span></div>
+            <h3 class="font-serif text-[25px] text-espresso leading-tight mb-1.5">Дни рождения и юбилеи</h3>
+            <p class="text-[13px] text-taupe leading-relaxed">Фотозоны с надписями, неоновыми акцентами и гелиевые фонтаны в нужной гамме.</p>
+          </button>
+
+          <button type="button" data-occasion-preset="Детские праздники" class="group bg-card border border-borderWarm rounded-2xl p-6 text-left hover:border-gold transition-all">
+            <div class="flex items-center justify-between mb-2"><span class="font-serif italic text-gold text-xl">02</span><span class="text-xs text-taupe group-hover:text-goldHover">В бриф →</span></div>
+            <h3 class="font-serif text-[25px] text-espresso leading-tight mb-1.5">Детские праздники</h3>
+            <p class="text-[13px] text-taupe leading-relaxed">Нежные пастельные и яркие палитры, фольгированные цифры, фигуры и оформление зала.</p>
+          </button>
+
+          <button type="button" data-occasion-preset="Свадьбы и выездные церемонии" class="group bg-card border border-borderWarm rounded-2xl p-6 text-left hover:border-gold transition-all">
+            <div class="flex items-center justify-between mb-2"><span class="font-serif italic text-gold text-xl">03</span><span class="text-xs text-taupe group-hover:text-goldHover">В бриф →</span></div>
+            <h3 class="font-serif text-[25px] text-espresso leading-tight mb-1.5">Свадьбы и выездные церемонии</h3>
+            <p class="text-[13px] text-taupe leading-relaxed">Светлые арки с монограммами, оформление президиума и входных групп.</p>
+          </button>
+
+          <button type="button" data-occasion-preset="Фотосессии" class="group bg-card border border-borderWarm rounded-2xl p-6 text-left hover:border-gold transition-all">
+            <div class="flex items-center justify-between mb-2"><span class="font-serif italic text-gold text-xl">04</span><span class="text-xs text-taupe group-hover:text-goldHover">В бриф →</span></div>
+            <h3 class="font-serif text-[25px] text-espresso leading-tight mb-1.5">Фотосессии</h3>
+            <p class="text-[13px] text-taupe leading-relaxed">Минималистичные фоны и шары для студийных, семейных, беременных и имиджевых съёмок.</p>
+          </button>
+
+          <button type="button" data-occasion-preset="Выписка и гендер-пати" class="group bg-card border border-borderWarm rounded-2xl p-6 text-left hover:border-gold transition-all">
+            <div class="flex items-center justify-between mb-2"><span class="font-serif italic text-gold text-xl">05</span><span class="text-xs text-taupe group-hover:text-goldHover">В бриф →</span></div>
+            <h3 class="font-serif text-[25px] text-espresso leading-tight mb-1.5">Выписка и гендер-пати</h3>
+            <p class="text-[13px] text-taupe leading-relaxed">Деликатные сеты шаров, фонтаны с надписями и домашняя фотозона.</p>
+          </button>
+
+          <button type="button" data-occasion-preset="Корпоративы и открытия" class="group bg-card border border-borderWarm rounded-2xl p-6 text-left hover:border-gold transition-all">
+            <div class="flex items-center justify-between mb-2"><span class="font-serif italic text-gold text-xl">06</span><span class="text-xs text-taupe group-hover:text-goldHover">В бриф →</span></div>
+            <h3 class="font-serif text-[25px] text-espresso leading-tight mb-1.5">Корпоративы и открытия</h3>
+            <p class="text-[13px] text-taupe leading-relaxed">Визуальное оформление пространств, входных групп и деловых мероприятий в Омске.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ИНТЕРАКТИВНЫЙ БРИФ (БЕЗ ЦЕН) ==================== -->
+    <section id="brief" class="py-20 sm:py-24 bg-ivory">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-3xl mb-12">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-3">
+            <span class="w-7 h-[1px] bg-gold"></span>Индивидуальный расчёт
+          </div>
+          <h2 class="font-serif text-[34px] sm:text-[46px] leading-[1.1] font-normal text-espresso mb-4">
+            Рассчитайте индивидуальный проект
+          </h2>
+          <p class="text-[15px] leading-[1.75] text-taupe">
+            Заполните бриф — мы подготовим персональное предложение по оттенкам, составу и монтажу без шаблонных цен.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-7">
+            <div class="bg-card border border-borderWarm rounded-3xl p-6 sm:p-9 shadow-[0_18px_45px_-30px_rgba(43,38,33,0.18)]">
+              <form id="brief-form" novalidate class="space-y-6">
+                <div id="brief-ref-badge" class="hidden items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-goldSoft/65 border border-gold/40">
+                  <div class="text-[13px] text-espresso">
+                    <span class="text-taupe">Ориентир из портфолио:</span> <strong id="brief-ref-badge-title"></strong>
+                  </div>
+                  <button id="brief-ref-clear" type="button" aria-label="Сбросить ориентир" class="w-7 h-7 rounded-full hover:bg-card flex items-center justify-center text-taupe hover:text-espresso">×</button>
+                </div>
+
+                <div>
+                  <label class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-3">1. Направление (можно несколько)</label>
+                  <div class="flex flex-wrap gap-2.5" id="service-chips">
+                    <button type="button" class="service-chip px-4 py-2.5 rounded-full text-[13px] border border-gold bg-goldSoft/65 text-espresso font-medium" data-value="photozones" data-label="Фотозона">Фотозона</button>
+                    <button type="button" class="service-chip px-4 py-2.5 rounded-full text-[13px] border border-borderSolid bg-ivory text-taupe" data-value="balloons" data-label="Фонтан из шаров">Фонтан из шаров</button>
+                    <button type="button" class="service-chip px-4 py-2.5 rounded-full text-[13px] border border-borderSolid bg-ivory text-taupe" data-value="events" data-label="Оформление мероприятия">Оформление мероприятия</button>
+                    <button type="button" class="service-chip px-4 py-2.5 rounded-full text-[13px] border border-borderSolid bg-ivory text-taupe" data-value="photoshoots" data-label="Фотосессия">Фотосессия</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-3">2. Повод</label>
+                  <div class="flex flex-wrap gap-2.5" id="occasion-chips">
+                    <button type="button" class="occasion-chip px-4 py-2 rounded-full text-[13px] border border-espresso bg-espresso text-ivory" data-value="Дни рождения и юбилеи">Дни рождения и юбилеи</button>
+                    <button type="button" class="occasion-chip px-4 py-2 rounded-full text-[13px] border border-borderSolid bg-ivory text-taupe" data-value="Детские праздники">Детские праздники</button>
+                    <button type="button" class="occasion-chip px-4 py-2 rounded-full text-[13px] border border-borderSolid bg-ivory text-taupe" data-value="Свадьбы и выездные церемонии">Свадьбы и выездные церемонии</button>
+                    <button type="button" class="occasion-chip px-4 py-2 rounded-full text-[13px] border border-borderSolid bg-ivory text-taupe" data-value="Фотосессии">Фотосессии</button>
+                    <button type="button" class="occasion-chip px-4 py-2 rounded-full text-[13px] border border-borderSolid bg-ivory text-taupe" data-value="Выписка и гендер-пати">Выписка и гендер-пати</button>
+                    <button type="button" class="occasion-chip px-4 py-2 rounded-full text-[13px] border border-borderSolid bg-ivory text-taupe" data-value="Корпоративы и открытия">Корпоративы и открытия</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-3">3. Желаемая палитра</label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="palette-chips"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="brief-date" class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-2">Дата события</label>
+                    <input id="brief-date" type="date" class="w-full px-4 py-3 rounded-xl bg-ivory border border-borderSolid text-[14px] text-espresso" />
+                  </div>
+                  <div>
+                    <label for="brief-district" class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-2">Район / адрес в Омске</label>
+                    <input id="brief-district" type="text" placeholder="Например, Центральный, кафе..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-borderSolid text-[14px] text-espresso placeholder:text-taupe/55" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-borderSolid">
+                  <div>
+                    <label for="brief-name" class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-2">Ваше имя <span class="text-gold">*</span></label>
+                    <input id="brief-name" type="text" required placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-ivory border border-borderSolid text-[14px] text-espresso placeholder:text-taupe/55" />
+                  </div>
+                  <div>
+                    <label for="brief-contact" class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-2">Телефон или контакт <span class="text-gold">*</span></label>
+                    <input id="brief-contact" type="text" required placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-ivory border border-borderSolid text-[14px] text-espresso placeholder:text-taupe/55" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-2.5">Удобный способ связи</label>
+                  <div class="flex flex-wrap gap-2" id="channel-chips">
+                    <button type="button" class="channel-chip px-3.5 py-2 rounded-full text-[12.5px] border border-gold bg-goldSoft/65 text-espresso font-medium" data-value="MAX (+7 913 673-23-60)">MAX (+7 913 673-23-60)</button>
+                    <button type="button" class="channel-chip px-3.5 py-2 rounded-full text-[12.5px] border border-borderSolid bg-ivory text-taupe" data-value="Звонок">Звонок</button>
+                    <button type="button" class="channel-chip px-3.5 py-2 rounded-full text-[12.5px] border border-borderSolid bg-ivory text-taupe" data-value="ВКонтакте">ВКонтакте</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="brief-notes" class="block text-[12px] uppercase tracking-[0.14em] text-taupe mb-2">Комментарий</label>
+                  <textarea id="brief-notes" rows="3" placeholder="Желаемая надпись на баннере или шарах, размеры, особенности площадки..." class="w-full px-4 py-3 rounded-xl bg-ivory border border-borderSolid text-[14px] text-espresso placeholder:text-taupe/55 resize-none"></textarea>
+                </div>
+
+                <div id="brief-error" class="hidden text-[13px] text-[#8B3A2B] bg-[#F8EAE7] border border-[#E6C5BE] rounded-xl px-4 py-3"></div>
+
+                <button type="submit" class="w-full py-4 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.12em] font-medium hover:bg-gold transition-colors shadow-sm">
+                  Отправить заявку на расчёт
+                </button>
+              </form>
+
+              <!-- Экран успеха -->
+              <div id="brief-result" class="hidden mt-6 pt-6 border-t border-borderSolid">
+                <div class="flex items-center gap-3 mb-3">
+                  <div class="w-8 h-8 rounded-full bg-goldSoft flex items-center justify-center text-goldHover">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </div>
+                  <div class="text-[14.5px] font-medium text-espresso">Заявка сохранена! Выберите удобный способ связи:</div>
+                </div>
+                <pre id="brief-result-text" class="bg-ivory border border-borderSolid rounded-2xl p-4 text-[12.5px] leading-[1.68] text-espresso whitespace-pre-wrap font-sans mb-4"></pre>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button id="brief-copy-btn" type="button" class="px-4 py-3 rounded-full bg-gold text-ivory text-[12px] font-medium hover:bg-goldHover transition-colors">Скопировать заявку</button>
+                  <button type="button" data-open-max="true" class="px-4 py-3 rounded-full border border-gold bg-goldSoft/60 text-espresso text-[12px] font-medium hover:bg-goldSoft transition-colors">Написать в MAX (+7 913 673-23-60)</button>
+                  <a data-social-link="vkUrl" data-social-name="ВКонтакте" href="https://vk.com/julia_do_it_omsk" target="_blank" rel="noopener" class="text-center px-4 py-3 rounded-full border border-borderSolid bg-ivory text-[12px] text-espresso hover:border-gold transition-colors">ВКонтакте</a>
+                  <a data-phone-href href="tel:+79136732360" class="text-center px-4 py-3 rounded-full border border-borderSolid bg-ivory text-[12px] text-espresso hover:border-gold transition-colors">Позвонить <span data-phone-text>+7 (913) 673-23-60</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Липкое резюме справа -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="bg-card border border-borderWarm rounded-3xl p-6 sm:p-8 shadow-[0_14px_38px_-24px_rgba(43,38,33,0.18)]">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-borderSolid">
+                <h3 class="font-serif text-[26px] text-espresso leading-none">Резюме заявки</h3>
+                <span class="text-[10.5px] uppercase tracking-[0.14em] text-gold font-medium">Без цен</span>
+              </div>
+              <dl class="space-y-3.5 text-[13.5px]">
+                <div class="flex justify-between gap-4">
+                  <dt class="text-taupe shrink-0">Направления</dt>
+                  <dd id="summary-services" class="text-espresso font-medium text-right">Фотозона</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-taupe">Повод</dt>
+                  <dd id="summary-occasion" class="text-espresso text-right">Дни рождения и юбилеи</dd>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <dt class="text-taupe">Палитра</dt>
+                  <dd class="flex items-center gap-2 text-espresso font-medium text-right">
+                    <span id="summary-palette-dots" class="flex -space-x-1"></span>
+                    <span id="summary-palette-name">Кремово-золотая</span>
+                  </dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-taupe">Дата</dt>
+                  <dd id="summary-date" class="text-taupe italic text-right">Не указана</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-taupe">Район</dt>
+                  <dd id="summary-district" class="text-taupe italic text-right">Омск</dd>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <dt class="text-taupe">Связь</dt>
+                  <dd id="summary-channel" class="text-espresso text-right">MAX (+7 913 673-23-60)</dd>
+                </div>
+                <div id="summary-ref-row" class="hidden pt-3 border-t border-borderSolid/70 flex justify-between gap-4">
+                  <dt class="text-taupe">Ориентир</dt>
+                  <dd id="summary-ref" class="text-goldHover font-medium text-right"></dd>
+                </div>
+              </dl>
+
+              <div class="mt-7 pt-5 border-t border-borderSolid flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[11px] uppercase tracking-[0.14em] text-taupe">Телефон и MAX</div>
+                  <a data-phone-href href="tel:+79136732360" data-phone-text class="font-serif text-[24px] text-espresso hover:text-goldHover transition-colors">+7 (913) 673-23-60</a>
+                </div>
+                <button type="button" id="copy-phone-brief" aria-label="Скопировать номер" class="w-10 h-10 rounded-full border border-borderSolid hover:border-gold flex items-center justify-center text-taupe hover:text-goldHover transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. ДОСТАВКА И МОНТАЖ ==================== -->
+    <section id="delivery" class="py-20 sm:py-24 bg-linen/60 border-y border-borderWarm">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="max-w-2xl mb-14">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-3">
+            <span class="w-7 h-[1px] bg-gold"></span>Доставка и монтаж
+          </div>
+          <h2 class="font-serif text-[34px] sm:text-[46px] leading-[1.1] font-normal text-espresso">
+            Как мы работаем по Омску
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-10">
+          <div>
+            <span class="font-serif italic text-3xl text-gold">01</span>
+            <h3 class="font-serif text-[25px] text-espresso mt-2 mb-2">Обсуждение и палитра</h3>
+            <p class="text-[13.5px] leading-[1.7] text-taupe">Согласовываем повод, дату, площадку, надпись и точное сочетание оттенков.</p>
+          </div>
+          <div>
+            <span class="font-serif italic text-3xl text-gold">02</span>
+            <h3 class="font-serif text-[25px] text-espresso mt-2 mb-2">Подготовка в студии</h3>
+            <p class="text-[13.5px] leading-[1.7] text-taupe">Подбираем шары и конструкции, готовим баннер, надписи и аккуратную упаковку.</p>
+          </div>
+          <div>
+            <span class="font-serif italic text-3xl text-gold">03</span>
+            <h3 class="font-serif text-[25px] text-espresso mt-2 mb-2">Бережная доставка и монтаж</h3>
+            <p class="text-[13.5px] leading-[1.7] text-taupe">Привозим заказ ко времени в транспортировочных пакетах и собираем фотозону на месте.</p>
+          </div>
+          <div>
+            <span class="font-serif italic text-3xl text-gold">04</span>
+            <h3 class="font-serif text-[25px] text-espresso mt-2 mb-2">Демонтаж по согласованию</h3>
+            <p class="text-[13.5px] leading-[1.7] text-taupe">После окончания события аккуратно разбираем и вывозим конструкции по договорённости.</p>
+          </div>
+        </div>
+
+        <div class="bg-card border border-borderWarm rounded-2xl p-6 text-[13.5px] text-taupe leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span>Бережно относимся к срокам и деталям: работаем во всех районах Омска — в кафе, банкетных залах, фотостудиях, офисах и дома.</span>
+          <a href="#brief" class="text-[12px] uppercase tracking-[0.12em] text-espresso font-medium hover:text-goldHover shrink-0">Обсудить дату →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. ОТЗЫВЫ КЛИЕНТОВ ==================== -->
+    <section id="reviews" class="py-20 sm:py-24 bg-ivory">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-3">
+              <span class="w-7 h-[1px] bg-gold"></span>Отзывы клиентов
+            </div>
+            <h2 class="font-serif text-[34px] sm:text-[46px] leading-[1.1] font-normal text-espresso">
+              Слова наших клиентов
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-5 text-[13px]">
+            <a data-social-link="vkUrl" data-social-name="ВКонтакте" href="https://vk.com/julia_do_it_omsk" target="_blank" rel="noopener" class="text-taupe hover:text-goldHover transition-colors">ВКонтакте →</a>
+            <a data-social-link="avitoUrl" data-social-name="Авито" href="#" class="text-taupe hover:text-goldHover transition-colors">Авито →</a>
+            <a data-social-link="gisUrl" data-social-name="2ГИС" href="#" class="text-taupe hover:text-goldHover transition-colors">2ГИС →</a>
+          </div>
+        </div>
+
+        <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Генерируются JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. FAQ ==================== -->
+    <section id="faq" class="py-20 sm:py-24 bg-linen/60 border-t border-borderWarm">
+      <div class="max-w-4xl mx-auto px-5 sm:px-8">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-gold font-medium mb-3">
+            <span class="w-6 h-[1px] bg-gold"></span>Частые вопросы<span class="w-6 h-[1px] bg-gold"></span>
+          </div>
+          <h2 class="font-serif text-[34px] sm:text-[46px] leading-[1.1] font-normal text-espresso">
+            Всё, что важно знать
+          </h2>
+        </div>
+
+        <div class="divide-y divide-borderSolid border-y border-borderSolid">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-serif text-[22px] sm:text-[25px] text-espresso font-normal">За сколько дней лучше бронировать дату?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-borderSolid flex items-center justify-center text-gold shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-content"><div class="faq-inner"><p class="pb-6 text-[14.5px] leading-[1.75] text-taupe max-w-2xl">
+              Фотозоны и оформление мероприятий лучше бронировать заранее — чтобы успеть подготовить индивидуальные надписи, баннер и закрепить нужную дату. Фонтаны из шаров часто доступны и в более короткие сроки, уточняйте по телефону или в MAX.
+            </p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-serif text-[22px] sm:text-[25px] text-espresso font-normal">Сколько держатся гелиевые шары?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-borderSolid flex items-center justify-center text-gold shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-content"><div class="faq-inner"><p class="pb-6 text-[14.5px] leading-[1.75] text-taupe max-w-2xl">
+              Латексные шары со специальной обработкой в помещении обычно держатся от нескольких дней до недели и дольше. Чтобы они дольше сохраняли вид, берегите их от прямых солнечных лучей, сквозняков и батарей.
+            </p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-serif text-[22px] sm:text-[25px] text-espresso font-normal">Вы доставляете и монтируете по Омску?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-borderSolid flex items-center justify-center text-gold shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-content"><div class="faq-inner"><p class="pb-6 text-[14.5px] leading-[1.75] text-taupe max-w-2xl">
+              Да, работаем по всем районам Омска. Привозим шары в транспортировочных пакетах, аккуратно собираем фотозону и декор до прихода гостей, а демонтаж выполняем по предварительному согласованию.
+            </p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-serif text-[22px] sm:text-[25px] text-espresso font-normal">Можно ли сделать индивидуальную надпись и нужную палитру?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-borderSolid flex items-center justify-center text-gold shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-content"><div class="faq-inner"><p class="pb-6 text-[14.5px] leading-[1.75] text-taupe max-w-2xl">
+              Конечно. Мы подбираем оттенки шаров и баннеров под стиль вашей площадки и наносим любые индивидуальные надписи на фотозону или фольгированные и латексные шары.
+            </p></div></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger w-full py-6 flex items-center justify-between gap-4 text-left" aria-expanded="false">
+              <span class="font-serif text-[22px] sm:text-[25px] text-espresso font-normal">Как происходит расчёт и оплата?</span>
+              <span class="faq-icon w-8 h-8 rounded-full border border-borderSolid flex items-center justify-center text-gold shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></span>
+            </button>
+            <div class="faq-content"><div class="faq-inner"><p class="pb-6 text-[14.5px] leading-[1.75] text-taupe max-w-2xl">
+              На сайте нет фиксированного прайса — каждый проект рассчитывается индивидуально после обсуждения деталей, даты и адреса. После согласования фиксируем точную сумму и условия бронирования.
+            </p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. КОНТАКТЫ И ФУТЕР ==================== -->
+  <footer class="bg-footerBg text-footerText pt-20 pb-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-10 pb-14 border-b border-footerText/12">
+        <div class="flex items-center gap-5">
+          <div id="footer-logo-slot" class="brand-circle-footer w-[78px] h-[78px] rounded-full overflow-hidden shrink-0 shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)]">
+            <svg viewBox="0 0 400 400" class="w-full h-full block" role="img" aria-label="Логотип Julia DO IT">
+              <rect width="400" height="400" fill="#FFFFFF"/>
+              <path d="M 74 170 C 102 134, 134 106, 164 84 C 150 156, 126 280, 96 398" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 60 228 C 88 214, 122 204, 146 202" fill="none" stroke="#1E1A17" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M 146 202 C 142 222, 144 236, 156 236 C 166 236, 171 224, 172 208 C 170 224, 174 236, 184 236 C 194 236, 206 218, 214 198" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 214 198 C 236 144, 256 80, 264 28 C 268 18, 254 22, 246 46 C 228 104, 222 216, 220 328" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 254 198 C 250 216, 252 234, 264 234 C 271 234, 276 226, 280 214" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 271 154 L 279 144" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round"/>
+              <path d="M 310 206 C 304 194, 286 196, 282 214 C 278 232, 290 238, 300 232 C 308 226, 314 214, 316 202 C 314 218, 316 232, 326 234 C 340 236, 362 226, 388 222" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="204" y="274" text-anchor="end" font-family="'Manrope', sans-serif" font-weight="400" font-size="28" letter-spacing="4.5" fill="#1E1A17">DO</text>
+              <text x="236" y="274" text-anchor="start" font-family="'Manrope', sans-serif" font-weight="400" font-size="28" letter-spacing="4.5" fill="#1E1A17">IT</text>
+            </svg>
+          </div>
+          <div>
+            <div class="font-serif text-3xl text-footerText leading-none">JuliaDoIt</div>
+            <div class="text-[11px] uppercase tracking-[0.18em] text-goldLight mt-2">Фотозоны · шары · фотосессии</div>
+            <div class="text-[13px] text-footerText/65 mt-1"><span data-handle-text>@julia_do_it_omsk</span> · <span data-city-text>Омск</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.2em] text-footerText/55 mb-2">Телефон и связь</div>
+          <div class="flex items-center gap-3">
+            <a data-phone-href href="tel:+79136732360" data-phone-text class="font-serif text-3xl sm:text-4xl text-footerText hover:text-goldLight transition-colors">+7 (913) 673-23-60</a>
+            <button type="button" id="copy-phone-footer" aria-label="Скопировать номер" class="w-10 h-10 rounded-full border border-footerText/20 hover:border-goldLight flex items-center justify-center text-footerText/75 hover:text-goldLight transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+            </button>
+          </div>
+          <div class="text-[13px] text-goldLight mt-2">MAX (по номеру <span data-max-phone-text>+7 (913) 673-23-60</span>)</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 py-10">
+        <button type="button" data-open-max="true" class="px-5 py-4 rounded-xl border border-goldLight/40 bg-footerText/[0.05] hover:border-goldLight hover:text-goldLight transition-all flex items-center justify-between text-[13px]">
+          <span>MAX</span><span>↗</span>
+        </button>
+        <a data-social-link="vkUrl" data-social-name="ВКонтакте" href="https://vk.com/julia_do_it_omsk" target="_blank" rel="noopener" class="px-5 py-4 rounded-xl border border-footerText/15 bg-footerText/[0.03] hover:border-goldLight hover:text-goldLight transition-all flex items-center justify-between text-[13px]">
+          <span>ВКонтакте</span><span>↗</span>
+        </a>
+        <a data-social-link="avitoUrl" data-social-name="Авито" href="#" class="px-5 py-4 rounded-xl border border-footerText/15 bg-footerText/[0.03] hover:border-goldLight hover:text-goldLight transition-all flex items-center justify-between text-[13px]">
+          <span>Авито</span><span>↗</span>
+        </a>
+        <a data-social-link="gisUrl" data-social-name="2ГИС" href="#" class="px-5 py-4 rounded-xl border border-footerText/15 bg-footerText/[0.03] hover:border-goldLight hover:text-goldLight transition-all flex items-center justify-between text-[13px]">
+          <span>2ГИС</span><span>↗</span>
+        </a>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-footerText/10 text-[12px] text-footerText/60">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+          <span>© 2026 JuliaDoIt · Омск</span>
+          <span id="sync-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-footerText/[0.06] border border-footerText/10 text-[11px]">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            <span>Локальный режим</span>
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-5">
+          <button type="button" data-open-admin="true" class="text-goldLight hover:text-footerText transition-colors underline underline-offset-4">
+            Кабинет Юлии
+          </button>
+          <a href="#hero" class="hover:text-goldLight transition-colors">Вверх ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО MAX ==================== -->
+  <div id="max-modal" class="modal-backdrop fixed inset-0 z-50 bg-espresso/75 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="max-modal-title">
+    <div class="bg-card border border-borderWarm rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button id="max-modal-close" type="button" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-borderSolid hover:border-gold flex items-center justify-center text-taupe hover:text-espresso">×</button>
+      <div class="w-12 h-12 rounded-full bg-goldSoft flex items-center justify-center text-goldHover mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l1.5-4.5A8 8 0 1120 12a8 8 0 01-12.5 6.6L4 20z"/>
+        </svg>
+      </div>
+      <h3 id="max-modal-title" class="font-serif text-[30px] text-espresso leading-tight mb-2">Связаться в MAX</h3>
+      <p class="text-[14px] text-taupe leading-relaxed mb-5">
+        Аккаунт студии <strong>JuliaDoIt</strong> в мессенджере MAX привязан к номеру:
+      </p>
+      <div class="bg-ivory border border-gold/40 rounded-2xl px-5 py-4 text-center mb-5">
+        <div id="max-modal-phone" class="font-serif text-[30px] sm:text-[32px] text-espresso tracking-wide">+7 (913) 673-23-60</div>
+      </div>
+      <div class="space-y-2.5">
+        <button id="max-copy-phone-btn" type="button" class="w-full py-3.5 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.12em] font-medium hover:bg-gold transition-colors">
+          Скопировать номер
+        </button>
+        <button id="max-download-vcf-btn" type="button" class="w-full py-3.5 rounded-full border border-gold bg-goldSoft/50 text-espresso text-[12px] uppercase tracking-[0.12em] font-medium hover:bg-goldSoft transition-colors">
+          Сохранить контакт (.vcf)
+        </button>
+        <button id="max-copy-brief-btn" type="button" class="hidden w-full py-3.5 rounded-full border border-borderSolid bg-ivory text-espresso text-[12px] uppercase tracking-[0.12em] font-medium hover:border-gold transition-colors">
+          Скопировать текст заявки
+        </button>
+      </div>
+      <p class="mt-5 text-[11.5px] text-taupe/80 leading-relaxed text-center">
+        Прямую ссылку-приглашение на профиль MAX можно указать в любой момент в «Кабинете Юлии → Настройки», после чего кнопка начнёт открывать чат сразу.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== ЛАЙТБОКС ПРОЕКТА ==================== -->
+  <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-50 bg-espresso/75 backdrop-blur-sm items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="bg-card border border-borderWarm rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl grid grid-cols-1 md:grid-cols-12 relative">
+      <div class="md:col-span-6 bg-linen min-h-[260px] md:min-h-[420px] flex items-center justify-center overflow-hidden relative">
+        <div id="lightbox-visual" class="w-full h-full flex items-center justify-center"></div>
+        <button id="lightbox-prev" type="button" aria-label="Предыдущая работа" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-card/90 border border-borderSolid flex items-center justify-center text-espresso shadow">‹</button>
+        <button id="lightbox-next" type="button" aria-label="Следующая работа" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-card/90 border border-borderSolid flex items-center justify-center text-espresso shadow">›</button>
+      </div>
+      <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between relative">
+        <button id="lightbox-close" type="button" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full border border-borderSolid hover:border-gold flex items-center justify-center text-taupe hover:text-espresso">×</button>
+        <div class="pr-8">
+          <div id="lightbox-category" class="text-[11px] uppercase tracking-[0.2em] text-gold font-medium mb-2"></div>
+          <h3 id="lightbox-title" class="font-serif text-[30px] sm:text-[34px] leading-[1.12] text-espresso mb-4"></h3>
+          <p id="lightbox-desc" class="text-[14px] leading-[1.7] text-taupe mb-6"></p>
+          <div class="space-y-3 text-[13px] pt-5 border-t border-borderSolid">
+            <div class="flex justify-between gap-4"><span class="text-taupe">Повод</span><span id="lightbox-occasion" class="text-espresso font-medium text-right"></span></div>
+            <div class="flex justify-between gap-4"><span class="text-taupe">Палитра</span><span id="lightbox-palette" class="text-espresso text-right"></span></div>
+          </div>
+        </div>
+        <div class="mt-8 pt-5 border-t border-borderSolid">
+          <button id="lightbox-want-btn" type="button" class="w-full py-3.5 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.12em] font-medium hover:bg-gold transition-colors">
+            Хочу похожее
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== КАБИНЕТ ЮЛИИ ==================== -->
+  <div id="admin-modal" class="modal-backdrop fixed inset-0 z-50 bg-espresso/70 backdrop-blur-sm items-center justify-center sm:p-4" role="dialog" aria-modal="true" aria-labelledby="admin-heading">
+    <div class="bg-ivory w-full h-full sm:h-[90vh] sm:max-w-4xl sm:rounded-3xl border border-borderWarm shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 sm:px-7 py-4 bg-card border-b border-borderSolid flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <h3 id="admin-heading" class="font-serif text-[26px] text-espresso leading-none">Кабинет Юлии</h3>
+          <div id="admin-mode-label" class="text-[11px] text-taupe mt-1">Локальный режим (сохраняется в браузере)</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-logout-btn" type="button" class="hidden px-3.5 py-2 rounded-full border border-borderSolid text-[12px] text-taupe hover:text-espresso hover:border-gold">Выйти</button>
+          <button id="admin-close-btn" type="button" aria-label="Закрыть кабинет" class="w-10 h-10 rounded-full border border-borderSolid hover:border-gold flex items-center justify-center text-taupe hover:text-espresso">×</button>
+        </div>
+      </div>
+
+      <!-- Экран PIN -->
+      <div id="admin-pin-screen" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-goldSoft flex items-center justify-center text-goldHover mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 018 0v4"/>
+          </svg>
+        </div>
+        <h4 class="font-serif text-3xl text-espresso mb-2">Вход в кабинет</h4>
+        <p class="text-[13.5px] text-taupe mb-6 max-w-xs">Введите 4-значный PIN-код для управления работами, заявками, отзывами и настройками.</p>
+        <form id="admin-pin-form" class="w-full max-w-[260px] space-y-4">
+          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full text-center tracking-[0.6em] text-2xl py-3.5 rounded-2xl bg-card border border-borderSolid text-espresso" />
+          <div id="admin-pin-error" class="hidden text-[12.5px] text-[#8B3A2B]">Неверный PIN-код. Попробуйте ещё раз.</div>
+          <button type="submit" class="w-full py-3.5 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.12em] font-medium hover:bg-gold transition-colors">Войти</button>
+        </form>
+        <p class="mt-5 text-[12px] text-taupe/75">Код по умолчанию: <strong class="text-espresso">2026</strong></p>
+      </div>
+
+      <!-- Рабочая область -->
+      <div id="admin-workspace" class="hidden flex-1 flex flex-col overflow-hidden">
+        <div class="px-4 sm:px-7 py-2.5 bg-linen/80 border-b border-borderSolid flex items-center gap-2 overflow-x-auto shrink-0">
+          <button type="button" class="admin-tab shrink-0 px-4 py-2 rounded-full text-[12.5px] font-medium bg-espresso text-ivory" data-tab="portfolio">Портфолио</button>
+          <button type="button" class="admin-tab shrink-0 px-4 py-2 rounded-full text-[12.5px] font-medium text-taupe hover:bg-card" data-tab="inquiries">Заявки <span id="admin-inq-count" class="ml-1 px-1.5 py-0.5 rounded-full bg-gold text-ivory text-[10px] hidden">0</span></button>
+          <button type="button" class="admin-tab shrink-0 px-4 py-2 rounded-full text-[12.5px] font-medium text-taupe hover:bg-card" data-tab="reviews">Отзывы</button>
+          <button type="button" class="admin-tab shrink-0 px-4 py-2 rounded-full text-[12.5px] font-medium text-taupe hover:bg-card" data-tab="settings">Настройки</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+          <!-- Вкладка: Портфолио -->
+          <div id="tab-portfolio" class="admin-tab-panel space-y-6">
+            <div id="upload-dropzone" class="border-2 border-dashed border-gold/45 rounded-3xl bg-card p-6 text-center transition-colors">
+              <p class="font-serif text-2xl text-espresso mb-1">Загрузить фотографии работ</p>
+              <p class="text-[12.5px] text-taupe mb-4">Автоматическое сжатие до ~1200px (JPEG) для быстрой работы</p>
+              <label class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-gold text-ivory text-[12px] uppercase tracking-[0.1em] font-medium hover:bg-goldHover cursor-pointer transition-colors">
+                Выбрать фото
+                <input id="upload-file-input" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+
+            <div id="upload-previews" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">Категория</label>
+                <select id="upload-category" class="w-full px-4 py-3 rounded-xl bg-card border border-borderSolid text-[14px]">
+                  <option value="photozones">Фотозоны</option>
+                  <option value="balloons">Фонтаны из шаров</option>
+                  <option value="events">Оформление мероприятий</option>
+                  <option value="photoshoots">Фотосессии</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">Название</label>
+                <input id="upload-title" type="text" placeholder="Например, Арка «Шампань»" class="w-full px-4 py-3 rounded-xl bg-card border border-borderSolid text-[14px]" />
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">Палитра</label>
+                <select id="upload-palette" class="w-full px-4 py-3 rounded-xl bg-card border border-borderSolid text-[14px]">
+                  <option value="Кремово-золотая">Кремово-золотая</option>
+                  <option value="Тёмно-зелёный и серебро">Тёмно-зелёный и серебро</option>
+                  <option value="Чёрный и золото">Чёрный и золото</option>
+                  <option value="Нежная пастель">Нежная пастель</option>
+                </select>
+              </div>
+              <div class="flex items-end">
+                <label class="flex items-center gap-3 w-full px-4 py-3 rounded-xl bg-card border border-borderSolid cursor-pointer">
+                  <input id="upload-pinned" type="checkbox" class="w-4 h-4 accent-[#B38F57]" />
+                  <span class="text-[13.5px] text-espresso">Закрепить сверху</span>
+                </label>
+              </div>
+            </div>
+
+            <textarea id="upload-desc" rows="2" placeholder="Краткое описание работы..." class="w-full px-4 py-3 rounded-xl bg-card border border-borderSolid text-[14px] resize-none"></textarea>
+
+            <button id="upload-publish-btn" type="button" class="w-full py-3.5 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.12em] font-medium hover:bg-gold transition-colors">
+              Опубликовать в портфолио
+            </button>
+
+            <div class="pt-4 border-t border-borderSolid space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-card border border-borderWarm">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input id="toggle-hide-starters" type="checkbox" class="w-4 h-4 accent-[#B38F57]" />
+                  <span class="text-[13.5px] text-espresso">Скрыть встроенные примеры стиля</span>
+                </label>
+              </div>
+              <div id="manage-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Вкладка: Заявки -->
+          <div id="tab-inquiries" class="admin-tab-panel hidden space-y-3">
+            <div id="admin-inquiries-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Вкладка: Отзывы -->
+          <div id="tab-reviews" class="admin-tab-panel hidden space-y-5">
+            <form id="admin-review-form" class="bg-card border border-borderWarm rounded-2xl p-5 space-y-3.5">
+              <div class="font-serif text-2xl text-espresso">Добавить отзыв</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="rev-name" type="text" required placeholder="Имя клиента" class="px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+                <input id="rev-occasion" type="text" required placeholder="Повод (например, Фотозона на юбилей)" class="px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+              </div>
+              <textarea id="rev-text" rows="2" required placeholder="Текст отзыва..." class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px] resize-none"></textarea>
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.1em] hover:bg-gold transition-colors">Опубликовать</button>
+            </form>
+            <div id="admin-reviews-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Вкладка: Настройки -->
+          <div id="tab-settings" class="admin-tab-panel hidden space-y-5">
+            <div class="bg-card border border-borderWarm rounded-2xl p-5 space-y-4">
+              <div class="font-serif text-2xl text-espresso">Логотип</div>
+              <div class="flex flex-wrap items-center gap-4">
+                <div id="settings-logo-preview" class="w-16 h-16 rounded-full border border-gold/40 bg-white overflow-hidden shrink-0"></div>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="px-4 py-2.5 rounded-full bg-gold text-ivory text-[12px] cursor-pointer hover:bg-goldHover">
+                    Загрузить PNG/JPG
+                    <input id="settings-logo-input" type="file" accept="image/*" class="hidden" />
+                  </label>
+                  <button id="settings-logo-reset" type="button" class="px-4 py-2.5 rounded-full border border-borderSolid text-[12px] text-taupe hover:text-espresso hover:border-gold">Сбросить к векторному</button>
+                </div>
+              </div>
+            </div>
+
+            <form id="settings-form" class="bg-card border border-borderWarm rounded-2xl p-5 space-y-4">
+              <div class="font-serif text-2xl text-espresso">Контакты, MAX и ссылки</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">Телефон (отображение)</label>
+                  <input id="set-phone" type="text" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">Номер MAX (без пробелов)</label>
+                  <input id="set-max-phone" type="text" placeholder="+79136732360" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">Прямая ссылка-приглашение MAX (необязательно)</label>
+                  <input id="set-max-url" type="text" placeholder="Оставьте пустым, чтобы открывалось окно с номером +7 (913) 673-23-60" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">ВКонтакте (URL)</label>
+                  <input id="set-vk" type="text" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">Авито (URL)</label>
+                  <input id="set-avito" type="text" placeholder="Пока пусто — покажется уведомление" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">2ГИС (URL)</label>
+                  <input id="set-gis" type="text" placeholder="Пока пусто — покажется уведомление" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+                </div>
+                <div>
+                  <label class="block text-[11px] uppercase tracking-[0.14em] text-taupe mb-1">Новый PIN-код (4 цифры)</label>
+                  <input id="set-pin" type="password" inputmode="numeric" maxlength="4" placeholder="По умолчанию 2026" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-borderSolid text-[13.5px]" />
+                </div>
+              </div>
+              <button type="submit" class="px-6 py-3 rounded-full bg-espresso text-ivory text-[12px] uppercase tracking-[0.1em] hover:bg-gold transition-colors">Сохранить настройки</button>
+            </form>
+
+            <div class="bg-card border border-borderWarm rounded-2xl p-5 space-y-3">
+              <div class="font-serif text-2xl text-espresso">Резервная копия (JSON)</div>
+              <div class="flex flex-wrap gap-3">
+                <button id="backup-export-btn" type="button" class="px-5 py-2.5 rounded-full border border-gold text-espresso text-[12px] font-medium hover:bg-goldSoft/60">Скачать копию</button>
+                <label class="px-5 py-2.5 rounded-full border border-borderSolid text-taupe text-[12px] font-medium hover:border-gold hover:text-espresso cursor-pointer">
+                  Импортировать копию
+                  <input id="backup-import-input" type="file" accept="application/json" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-[60] bg-espresso text-ivory text-[13px] px-5 py-3 rounded-full shadow-xl border border-gold/40 text-center max-w-[90vw]"></div>
+
+  <!-- ==================== JAVASCRIPT (чистый, безопасный, без блокировки UI) ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------- КОНФИГУРАЦИЯ --------------------
+      const DEFAULT_CONFIG = {
+        city: 'Омск',
+        handle: '@julia_do_it_omsk',
+        phoneDisplay: '+7 (913) 673-23-60',
+        phoneRaw: '+79136732360',
+        maxPhoneDisplay: '+7 (913) 673-23-60',
+        maxPhoneRaw: '+79136732360',
+        maxUrl: '',
+        vkUrl: 'https://vk.com/julia_do_it_omsk',
+        avitoUrl: '',
+        gisUrl: '',
+        logoSrc: '',
+        hideAllStarters: false,
+        adminPin: '2026'
+      };
+
+      const CATEGORIES = [
+        { id: 'all', label: 'Все работы' },
+        { id: 'photozones', label: 'Фотозоны' },
+        { id: 'balloons', label: 'Фонтаны из шаров' },
+        { id: 'events', label: 'Оформление мероприятий' },
+        { id: 'photoshoots', label: 'Фотосессии' }
+      ];
+
+      const CATEGORY_LABELS = {
+        photozones: 'Фотозоны',
+        balloons: 'Фонтаны из шаров',
+        events: 'Оформление мероприятий',
+        photoshoots: 'Фотосессии'
+      };
+
+      const PALETTES = [
+        { id: 'Кремово-золотая', colors: ['#F7F1E6', '#E5D5BE', '#B38F57'] },
+        { id: 'Тёмно-зелёный и серебро', colors: ['#1E4A3E', '#CFD4D6', '#F7F7F5'] },
+        { id: 'Чёрный и золото', colors: ['#231F1B', '#C9A974', '#F2EDE6'] },
+        { id: 'Нежная пастель', colors: ['#F7E8EC', '#E8DFEC', '#EFE6D5'] }
+      ];
+
+      const STARTER_WORKS = [
+        { id: 'st_1', title: 'Фотозона «Тихая роскошь»', category: 'photozones', occasion: 'Дни рождения и юбилеи', palette: 'Кремово-золотая', description: 'Бежево-кремовая арка с индивидуальной надписью, цилиндрической тумбой и объёмной гирляндой матовых и золотых шаров.', type: 'arch_classic', isSvgStarter: true },
+        { id: 'st_2', title: 'Фотозона «Чёрно-золотой акцент»', category: 'photozones', occasion: 'Дни рождения и юбилеи', palette: 'Чёрный и золото', description: 'Контрастная чёрная панель с золотой каллиграфией и гирляндой в чёрно-золотой гамме.', type: 'arch_black_gold', isSvgStarter: true },
+        { id: 'st_3', title: 'Фотозона «Мягкий жемчуг»', category: 'photozones', occasion: 'Детские праздники', palette: 'Нежная пастель', description: 'Двойная арочная конструкция с жемчужно-пастельными шарами и лаконичной надписью.', type: 'arch_pearl', isSvgStarter: true },
+        { id: 'st_4', title: 'Фонтан «Изумруд и серебро»', category: 'balloons', occasion: 'Дни рождения и юбилеи', palette: 'Тёмно-зелёный и серебро', description: 'Гелиевая связка: тёмно-зелёный, серебряный хром, белый и фольгированные звёзды на аккуратном грузике.', type: 'fountain_chrome', isSvgStarter: true },
+        { id: 'st_5', title: 'Фонтан с цифрой «Особенная дата»', category: 'balloons', occasion: 'Дни рождения и юбилеи', palette: 'Кремово-золотая', description: 'Кремово-бежевый гелиевый фонтан с фольгированной цифрой и атласными лентами.', type: 'fountain_number', isSvgStarter: true },
+        { id: 'st_6', title: 'Свадебный президиум экрю', category: 'events', occasion: 'Свадьбы и выездные церемонии', palette: 'Кремово-золотая', description: 'Визуальное оформление зала: текстильные драпировки, монограмма и симметричные гирлянды шаров.', type: 'event_wedding', isSvgStarter: true },
+        { id: 'st_7', title: 'Оформление входной группы и зала', category: 'events', occasion: 'Корпоративы и открытия', palette: 'Кремово-золотая', description: 'Центральная конструкция, зона сладкого стола и парные фонтаны по краям пространства.', type: 'event_hall', isSvgStarter: true },
+        { id: 'st_8', title: 'Декорация для студийной фотосессии', category: 'photoshoots', occasion: 'Фотосессии', palette: 'Кремово-золотая', description: 'Минималистичный кремовый фон и объёмное облако шаров для семейной или имиджевой съёмки.', type: 'shoot_studio', isSvgStarter: true },
+        { id: 'st_9', title: 'Пастельная зона для фотосессии', category: 'photoshoots', occasion: 'Фотосессии', palette: 'Нежная пастель', description: 'Воздушная пастельная композиция шаров и мягких геометрических арок для нежных кадров.', type: 'shoot_pastel', isSvgStarter: true }
+      ];
+
+      const STARTER_REVIEWS = [
+        { id: 'rv_1', name: 'Анна', occasion: 'Фотозона на юбилей', rating: 5, text: 'Заказывали кремово-золотую фотозону. Оттенки попали точно в интерьер зала, монтаж выполнили аккуратно и вовремя.' },
+        { id: 'rv_2', name: 'Екатерина', occasion: 'Фонтан из шаров', rating: 5, text: 'Фонтан в изумрудном и серебряном хроме с надписью выглядел очень стильно и продержался у нас дома больше недели.' },
+        { id: 'rv_3', name: 'Мария', occasion: 'Оформление мероприятия', rating: 5, text: 'Юлия оформила президиум и входную группу. Всё лаконично, эстетично и строго в согласованной палитре.' },
+        { id: 'rv_4', name: 'Дарья', occasion: 'Фотосессия', rating: 5, text: 'Для семейной фотосессии подготовили идеальный минималистичный фон и шары. Кадры получились очень тёплыми!' }
+      ];
+
+      // -------------------- БЕЗОПАСНЫЙ STORAGE --------------------
+      const LS = {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return fallback;
+          }
+        },
+        set(key, val) {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        }
+      };
+
+      const SS = {
+        get(key) {
+          try { return window.sessionStorage.getItem(key); } catch (e) { return null; }
+        },
+        set(key, val) {
+          try { window.sessionStorage.setItem(key, val); } catch (e) {}
+        },
+        remove(key) {
+          try { window.sessionStorage.removeItem(key); } catch (e) {}
+        }
+      };
+
+      const LS_SETTINGS = 'juliadoit_v3_settings';
+      const LS_WORKS = 'juliadoit_v3_works';
+      const LS_REVIEWS = 'juliadoit_v3_reviews';
+      const LS_INQUIRIES = 'juliadoit_v3_inquiries';
+      const SS_ADMIN = 'juliadoit_v3_admin_unlocked';
+
+      let settings = Object.assign({}, DEFAULT_CONFIG, LS.get(LS_SETTINGS, {}));
+      let customWorks = LS.get(LS_WORKS, []);
+      let reviews = LS.get(LS_REVIEWS, STARTER_REVIEWS.slice());
+      let inquiries = LS.get(LS_INQUIRIES, []);
+
+      let activeCategory = 'all';
+      let currentLightboxList = [];
+      let currentLightboxIdx = 0;
+      let uploadQueue = [];
+      let lastBriefText = '';
+
+      const briefState = {
+        services: ['photozones'],
+        occasion: 'Дни рождения и юбилеи',
+        palette: 'Кремово-золотая',
+        date: '',
+        district: '',
+        channel: 'MAX (+7 913 673-23-60)',
+        reference: ''
+      };
+
+      // -------------------- ЛОГОТИП --------------------
+      function buildLogoSvg(uid) {
+        return '<svg viewBox="0 0 400 400" class="w-full h-full block" role="img" aria-label="Логотип Julia DO IT">' +
+          '<defs><clipPath id="jc_' + uid + '"><circle cx="200" cy="200" r="200"/></clipPath></defs>' +
+          '<g clip-path="url(#jc_' + uid + ')">' +
+          '<rect width="400" height="400" fill="#FFFFFF"/>' +
+          '<path d="M 74 170 C 102 134, 134 106, 164 84 C 150 156, 126 280, 96 398" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M 60 228 C 88 214, 122 204, 146 202" fill="none" stroke="#1E1A17" stroke-width="4.6" stroke-linecap="round"/>' +
+          '<path d="M 146 202 C 142 222, 144 236, 156 236 C 166 236, 171 224, 172 208 C 170 224, 174 236, 184 236 C 194 236, 206 218, 214 198" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M 214 198 C 236 144, 256 80, 264 28 C 268 18, 254 22, 246 46 C 228 104, 222 216, 220 328" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M 254 198 C 250 216, 252 234, 264 234 C 271 234, 276 226, 280 214" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M 271 154 L 279 144" fill="none" stroke="#1E1A17" stroke-width="5.2" stroke-linecap="round"/>' +
+          '<path d="M 310 206 C 304 194, 286 196, 282 214 C 278 232, 290 238, 300 232 C 308 226, 314 214, 316 202 C 314 218, 316 232, 326 234 C 340 236, 362 226, 388 222" fill="none" stroke="#1E1A17" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="204" y="274" text-anchor="end" font-family="Manrope, sans-serif" font-weight="400" font-size="28" letter-spacing="4.5" fill="#1E1A17">DO</text>' +
+          '<text x="236" y="274" text-anchor="start" font-family="Manrope, sans-serif" font-weight="400" font-size="28" letter-spacing="4.5" fill="#1E1A17">IT</text>' +
+          '</g></svg>';
+      }
+
+      function renderLogos() {
+        const slots = [
+          { el: document.getElementById('header-logo-slot'), id: 'hdr' },
+          { el: document.getElementById('footer-logo-slot'), id: 'ftr' },
+          { el: document.getElementById('settings-logo-preview'), id: 'set' }
+        ];
+        slots.forEach(s => {
+          if (!s.el) return;
+          if (settings.logoSrc) {
+            s.el.innerHTML = '<img src="' + settings.logoSrc + '" alt="Julia DO IT" class="w-full h-full object-cover" />';
+          } else {
+            s.el.innerHTML = buildLogoSvg(s.id);
+          }
+        });
+      }
+
+      // -------------------- SVG-ИЛЛЮСТРАЦИИ ПОРТФОЛИО --------------------
+      function buildStarterSvg(item) {
+        const id = item.id;
+        switch (item.type) {
+          case 'arch_classic':
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><defs><linearGradient id="bg_${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6EFE5"/><stop offset="100%" stop-color="#E4D4BD"/></linearGradient><radialGradient id="c1_${id}" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#F4ECE0"/><stop offset="100%" stop-color="#D1BEA2"/></radialGradient><radialGradient id="c2_${id}" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#F3E6D3"/><stop offset="55%" stop-color="#D5BC9B"/><stop offset="100%" stop-color="#9E8262"/></radialGradient><radialGradient id="c3_${id}" cx="32%" cy="26%" r="70%"><stop offset="0%" stop-color="#FFF2CF"/><stop offset="45%" stop-color="#DCBA77"/><stop offset="100%" stop-color="#8B6933"/></radialGradient></defs><rect width="360" height="430" fill="url(#bg_${id})"/><rect y="356" width="360" height="74" fill="#2B2621" opacity="0.04"/><path d="M96 360 L96 172 C96 108 132 76 180 76 C228 76 264 108 264 172 L264 360 Z" fill="#FDFBF7" stroke="#DFD1BA"/><text x="180" y="176" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="32" fill="#8C6E42">Happy Day</text><circle cx="96" cy="154" r="24" fill="url(#c1_${id})"/><circle cx="76" cy="188" r="30" fill="url(#c2_${id})"/><circle cx="114" cy="196" r="19" fill="url(#c3_${id})"/><circle cx="70" cy="236" r="26" fill="url(#c1_${id})"/><circle cx="106" cy="242" r="32" fill="url(#c2_${id})"/><circle cx="74" cy="286" r="26" fill="url(#c1_${id})"/><circle cx="114" cy="296" r="22" fill="url(#c3_${id})"/><circle cx="256" cy="330" r="26" fill="url(#c1_${id})"/><circle cx="288" cy="312" r="21" fill="url(#c2_${id})"/></svg>`;
+          case 'arch_black_gold':
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><defs><linearGradient id="bg_${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2EDE6"/><stop offset="100%" stop-color="#DDD5C9"/></linearGradient><radialGradient id="cb_${id}" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#5E5751"/><stop offset="45%" stop-color="#272421"/><stop offset="100%" stop-color="#0D0C0B"/></radialGradient><radialGradient id="cw_${id}" cx="35%" cy="28%" r="70%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="58%" stop-color="#F2EFEA"/><stop offset="100%" stop-color="#CBC5BC"/></radialGradient><radialGradient id="cg_${id}" cx="30%" cy="24%" r="72%"><stop offset="0%" stop-color="#FFF2CC"/><stop offset="40%" stop-color="#DFBA73"/><stop offset="100%" stop-color="#8B6830"/></radialGradient></defs><rect width="360" height="430" fill="url(#bg_${id})"/><rect x="92" y="84" width="176" height="276" rx="14" fill="#211E1B" stroke="#C8A464" stroke-width="1.2"/><text x="180" y="182" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="34" fill="#E3C486">Cheers</text><circle cx="96" cy="144" r="26" fill="url(#cb_${id})"/><circle cx="76" cy="182" r="29" fill="url(#cw_${id})"/><circle cx="114" cy="190" r="19" fill="url(#cg_${id})"/><circle cx="72" cy="228" r="24" fill="url(#cb_${id})"/><circle cx="106" cy="238" r="30" fill="url(#cw_${id})"/><circle cx="80" cy="284" r="25" fill="url(#cb_${id})"/><circle cx="116" cy="296" r="21" fill="url(#cg_${id})"/><circle cx="258" cy="322" r="28" fill="url(#cb_${id})"/><circle cx="290" cy="306" r="22" fill="url(#cg_${id})"/></svg>`;
+          case 'arch_pearl':
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><rect width="360" height="430" fill="#F4EDE3"/><path d="M84 360 L84 180 C84 118 118 86 164 86 C210 86 244 118 244 180 L244 360 Z" fill="#FFFFFF" stroke="#E6DAC9"/><path d="M168 360 L168 214 C168 168 196 142 232 142 C268 142 296 168 296 214 L296 360 Z" fill="#EDE1D0" stroke="#DFD1BC"/><rect x="206" y="294" width="48" height="66" rx="4" fill="#FFFFFF" stroke="#E4D7C5"/><rect x="260" y="316" width="38" height="44" rx="4" fill="#EFE4D4" stroke="#DCCBB4"/><circle cx="92" cy="176" r="24" fill="#FAF5EE" stroke="#E2D6C5"/><circle cx="72" cy="212" r="28" fill="#E4D2BA"/><circle cx="108" cy="222" r="20" fill="#FFFFFF" stroke="#E8DDD0"/><circle cx="74" cy="260" r="26" fill="#FAF5EE" stroke="#E2D6C5"/><circle cx="110" cy="274" r="24" fill="#D8C0A2"/></svg>`;
+          case 'fountain_chrome':
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><defs><radialGradient id="em_${id}" cx="32%" cy="26%" r="72%"><stop offset="0%" stop-color="#4A8575"/><stop offset="50%" stop-color="#1E4A3E"/><stop offset="100%" stop-color="#0E2620"/></radialGradient><radialGradient id="sv_${id}" cx="30%" cy="24%" r="72%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="48%" stop-color="#CFD6D9"/><stop offset="100%" stop-color="#7D878B"/></radialGradient></defs><rect width="360" height="430" fill="#E8EEEB"/><g stroke="#7D878B" stroke-width="1.2" fill="none"><path d="M180 364 Q160 280 124 206"/><path d="M180 364 Q178 260 180 126"/><path d="M180 364 Q202 280 236 196"/></g><rect x="164" y="352" width="32" height="22" rx="6" fill="#1E4A3E" stroke="#C9D0D3"/><circle cx="124" cy="194" r="30" fill="url(#em_${id})"/><circle cx="236" cy="186" r="28" fill="url(#sv_${id})"/><circle cx="154" cy="236" r="26" fill="#FFFFFF" stroke="#D5DBDD"/><circle cx="212" cy="238" r="25" fill="url(#em_${id})"/><circle cx="180" cy="126" r="42" fill="#FFFFFF" stroke="#C9D0D3"/><text x="180" y="131" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="18" fill="#1E4A3E">С праздником</text></svg>`;
+          case 'fountain_number':
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><rect width="360" height="430" fill="#F5EDE1"/><g stroke="#B38F57" stroke-width="1.2" fill="none"><path d="M140 362 Q132 280 118 198"/><path d="M140 362 Q148 290 162 240"/><path d="M236 362 Q232 280 228 214"/></g><rect x="126" y="352" width="28" height="20" rx="5" fill="#EFE4D2" stroke="#C8A873"/><rect x="224" y="354" width="24" height="18" rx="5" fill="#D9C1A4" stroke="#B38F57"/><circle cx="118" cy="186" r="28" fill="#FAF5EC" stroke="#E0D2BC"/><circle cx="162" cy="226" r="25" fill="#C99E76"/><circle cx="112" cy="242" r="22" fill="#DFC3A2"/><text x="232" y="218" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="110" fill="#B38F57" stroke="#FAF3E8" stroke-width="2">25</text></svg>`;
+          case 'event_wedding':
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><rect width="360" height="430" fill="#F5EFE6"/><path d="M0 0 L78 0 L60 430 L0 430 Z" fill="#EAE0D0"/><path d="M282 0 L360 0 L360 430 L300 430 Z" fill="#EAE0D0"/><rect x="88" y="88" width="184" height="270" rx="92" fill="#FFFFFF" stroke="#DFD1BA"/><text x="180" y="198" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="38" fill="#B38F57">A &amp; M</text><circle cx="84" cy="284" r="24" fill="#FAF5EC" stroke="#E2D5C2"/><circle cx="72" cy="322" r="26" fill="#FFFFFF" stroke="#E2D5C2"/><circle cx="276" cy="284" r="24" fill="#FAF5EC" stroke="#E2D5C2"/><circle cx="288" cy="322" r="26" fill="#FFFFFF" stroke="#E2D5C2"/></svg>`;
+          case 'event_hall':
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><rect width="360" height="430" fill="#F1E8DA"/><path d="M110 358 L110 184 C110 128 142 98 180 98 C218 98 250 128 250 184 L250 358 Z" fill="#FDFBF7" stroke="#DACAB4"/><rect x="152" y="294" width="56" height="64" rx="4" fill="#EFE4D4" stroke="#D5C2AA"/><line x1="62" y1="356" x2="62" y2="210" stroke="#B38F57"/><line x1="298" y1="356" x2="298" y2="210" stroke="#B38F57"/><circle cx="62" cy="196" r="22" fill="#5A4332"/><circle cx="48" cy="232" r="18" fill="#D6BEA0"/><circle cx="298" cy="196" r="22" fill="#5A4332"/><circle cx="312" cy="232" r="18" fill="#D6BEA0"/></svg>`;
+          case 'shoot_studio':
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><rect width="360" height="430" fill="#F6EFE6"/><rect x="44" y="48" width="272" height="316" rx="18" fill="#FDFBF7" stroke="#DFD1BA"/><path d="M44 316 Q180 288 316 316 L316 364 L44 364 Z" fill="#EFE5D5"/><circle cx="132" cy="166" r="38" fill="#FAF5EC" stroke="#E0D2BC"/><circle cx="176" cy="144" r="30" fill="#DFC3A2"/><circle cx="182" cy="196" r="34" fill="#EFE2CE"/><circle cx="222" cy="176" r="26" fill="#C9A874" opacity="0.85"/><rect x="148" y="266" width="64" height="62" rx="6" fill="#FFFFFF" stroke="#E3D5C1"/><text x="180" y="394" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9.5" letter-spacing="2.4" fill="#8A7A68">СТУДИЙНАЯ СЪЁМКА</text></svg>`;
+          case 'shoot_pastel':
+          default:
+            return `<svg viewBox="0 0 360 430" class="w-full h-full block portfolio-visual" role="img" aria-label="${item.title}"><rect width="360" height="430" fill="#F5EEF1"/><path d="M90 360 L90 192 C90 130 128 96 180 96 C232 96 270 130 270 192 L270 360 Z" fill="#FFFFFF" stroke="#E5D9DF"/><circle cx="116" cy="186" r="30" fill="#F2DCE2"/><circle cx="152" cy="162" r="26" fill="#E6D9EA"/><circle cx="96" cy="232" r="24" fill="#EFE4D4"/><circle cx="244" cy="276" r="32" fill="#F2DCE2"/><circle cx="272" cy="242" r="24" fill="#E6D9EA"/><text x="180" y="394" text-anchor="middle" font-family="Manrope, sans-serif" font-size="9.5" letter-spacing="2.4" fill="#8A7A68">ФОТОСЕССИЯ</text></svg>`;
+        }
+      }
+
+      // -------------------- УВЕДОМЛЕНИЯ И КОПИРОВАНИЕ --------------------
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+      }
+
+      function copyToClipboard(text, message) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(message || 'Скопировано!')).catch(() => fallbackCopy(text, message));
+        } else {
+          fallbackCopy(text, message);
+        }
+      }
+      function fallbackCopy(text, message) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(message || 'Скопировано!'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // -------------------- ПРИМЕНЕНИЕ НАСТРОЕК --------------------
+      function applySettings() {
+        renderLogos();
+        document.querySelectorAll('[data-phone-text]').forEach(el => { el.textContent = settings.phoneDisplay; });
+        document.querySelectorAll('[data-phone-href]').forEach(el => { el.href = 'tel:' + settings.phoneRaw; });
+        document.querySelectorAll('[data-max-phone-text]').forEach(el => { el.textContent = settings.maxPhoneDisplay; });
+        document.querySelectorAll('[data-city-text]').forEach(el => { el.textContent = settings.city; });
+        document.querySelectorAll('[data-handle-text]').forEach(el => { el.textContent = settings.handle; });
+
+        const maxPhoneEl = document.getElementById('max-modal-phone');
+        if (maxPhoneEl) maxPhoneEl.textContent = settings.maxPhoneDisplay;
+
+        document.querySelectorAll('[data-social-link]').forEach(el => {
+          const key = el.dataset.socialLink;
+          const name = el.dataset.socialName || 'площадку';
+          const url = (settings[key] || '').trim();
+          if (url && url !== '#') {
+            el.href = url;
+            el.target = '_blank';
+            el.rel = 'noopener';
+            el.onclick = null;
+          } else {
+            el.href = '#';
+            el.removeAttribute('target');
+            el.onclick = function (e) {
+              e.preventDefault();
+              showToast('Ссылка на ' + name + ' скоро появится — сейчас можно связаться по номеру ' + settings.phoneDisplay + ' или в MAX');
+            };
+          }
+        });
+      }
+
+      // -------------------- МОДАЛЬНОЕ ОКНО MAX --------------------
+      const maxModal = document.getElementById('max-modal');
+      function openMaxModal() {
+        if (settings.maxUrl && settings.maxUrl.trim() && settings.maxUrl.trim() !== '#') {
+          window.open(settings.maxUrl.trim(), '_blank', 'noopener');
+          return;
+        }
+        const copyBriefBtn = document.getElementById('max-copy-brief-btn');
+        if (copyBriefBtn) copyBriefBtn.classList.toggle('hidden', !lastBriefText);
+        maxModal.classList.add('open');
+      }
+      function closeMaxModal() {
+        maxModal.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-open-max="true"]').forEach(btn => {
+        btn.addEventListener('click', openMaxModal);
+      });
+      document.getElementById('max-modal-close').addEventListener('click', closeMaxModal);
+      maxModal.addEventListener('click', e => { if (e.target === maxModal) closeMaxModal(); });
+
+      document.getElementById('max-copy-phone-btn').addEventListener('click', () => {
+        copyToClipboard(settings.maxPhoneRaw, 'Скопировано!');
+      });
+      document.getElementById('max-copy-brief-btn').addEventListener('click', () => {
+        if (lastBriefText) copyToClipboard(lastBriefText, 'Текст заявки скопирован!');
+      });
+      document.getElementById('max-download-vcf-btn').addEventListener('click', () => {
+        const vcf = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'FN:Юлия — JuliaDoIt',
+          'ORG:JuliaDoIt',
+          'TEL;TYPE=CELL:' + settings.maxPhoneRaw,
+          'NOTE:Фотозоны, фонтаны из шаров, оформление мероприятий и фотосессии в Омске',
+          'END:VCARD'
+        ].join('\r\n');
+        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'JuliaDoIt.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Контакт JuliaDoIt.vcf сохранён');
+      });
+
+      // -------------------- ПОРТФОЛИО --------------------
+      function getVisibleWorks() {
+        const starters = settings.hideAllStarters ? [] : STARTER_WORKS;
+        const custom = customWorks.filter(w => !w.hidden);
+        return custom.concat(starters).sort((a, b) => {
+          if ((b.pinned ? 1 : 0) !== (a.pinned ? 1 : 0)) return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+      }
+
+      function renderPortfolioTabs() {
+        const all = getVisibleWorks();
+        const wrap = document.getElementById('portfolio-tabs');
+        wrap.innerHTML = CATEGORIES.map(cat => {
+          const count = cat.id === 'all' ? all.length : all.filter(w => w.category === cat.id).length;
+          const active = activeCategory === cat.id;
+          return '<button type="button" role="tab" aria-selected="' + active + '" data-cat="' + cat.id + '" class="filter-tab ' + (active ? 'active' : '') + '">' +
+            cat.label + ' <span class="text-[11px] opacity-65 ml-0.5">' + count + '</span></button>';
+        }).join('');
+        wrap.querySelectorAll('.filter-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.dataset.cat;
+            renderPortfolioTabs();
+            renderPortfolioGrid();
+          });
+        });
+      }
+
+      function renderPortfolioGrid() {
+        const all = getVisibleWorks();
+        const filtered = activeCategory === 'all' ? all : all.filter(w => w.category === activeCategory);
+        currentLightboxList = filtered;
+        const grid = document.getElementById('portfolio-grid');
+        const empty = document.getElementById('portfolio-empty');
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        grid.innerHTML = filtered.map((item, idx) => {
+          const visual = item.imageData
+            ? '<img src="' + item.imageData + '" alt="' + item.title + '" class="w-full h-full object-cover portfolio-visual" loading="lazy" />'
+            : buildStarterSvg(item);
+          const badge = item.isSvgStarter
+            ? '<div class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-card/90 border border-borderWarm text-[10px] text-taupe">Пример стиля</div>'
+            : (item.pinned ? '<div class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-gold text-ivory text-[10px]">★ Закреплено</div>' : '');
+          return '<article class="portfolio-card group bg-card border border-borderWarm rounded-2xl overflow-hidden cursor-pointer hover:border-gold transition-colors shadow-[0_12px_28px_-24px_rgba(43,38,33,0.2)]" data-idx="' + idx + '" tabindex="0" role="button">' +
+            '<div class="aspect-[4/4.6] overflow-hidden bg-linen relative">' + visual + badge + '</div>' +
+            '<div class="p-5 sm:p-6">' +
+            '<div class="flex items-center justify-between gap-2 mb-1.5">' +
+            '<span class="text-[11px] uppercase tracking-[0.12em] text-gold font-medium">' + (CATEGORY_LABELS[item.category] || '') + '</span>' +
+            '<span class="text-[11px] text-taupe">' + (item.palette || '') + '</span></div>' +
+            '<h3 class="font-serif text-[23px] leading-[1.2] text-espresso group-hover:text-goldHover transition-colors mb-1">' + item.title + '</h3>' +
+            (item.description ? '<p class="text-[12.5px] text-taupe line-clamp-2">' + item.description + '</p>' : '') +
+            '</div></article>';
+        }).join('');
+
+        grid.querySelectorAll('.portfolio-card').forEach(card => {
+          const open = () => openLightbox(Number(card.dataset.idx));
+          card.addEventListener('click', open);
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+          });
+        });
+      }
+
+      // -------------------- ЛАЙТБОКС --------------------
+      const lightboxModal = document.getElementById('lightbox-modal');
+      function openLightbox(idx) {
+        if (!currentLightboxList.length) return;
+        currentLightboxIdx = (idx + currentLightboxList.length) % currentLightboxList.length;
+        const item = currentLightboxList[currentLightboxIdx];
+        document.getElementById('lightbox-visual').innerHTML = item.imageData
+          ? '<img src="' + item.imageData + '" alt="' + item.title + '" class="w-full h-full object-contain max-h-[75vh]" />'
+          : buildStarterSvg(item);
+        document.getElementById('lightbox-category').textContent = CATEGORY_LABELS[item.category] || '';
+        document.getElementById('lightbox-title').textContent = item.title;
+        document.getElementById('lightbox-desc').textContent = item.description || '';
+        document.getElementById('lightbox-occasion').textContent = item.occasion || 'По согласованию';
+        document.getElementById('lightbox-palette').textContent = item.palette || 'Индивидуальная';
+        lightboxModal.classList.add('open');
+      }
+      function closeLightbox() {
+        lightboxModal.classList.remove('open');
+      }
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox(currentLightboxIdx - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => openLightbox(currentLightboxIdx + 1));
+      lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeLightbox(); });
+
+      document.getElementById('lightbox-want-btn').addEventListener('click', () => {
+        const item = currentLightboxList[currentLightboxIdx];
+        if (!item) return;
+        closeLightbox();
+        briefState.reference = item.title;
+        if (item.category && briefState.services.indexOf(item.category) === -1) briefState.services.push(item.category);
+        if (item.occasion) briefState.occasion = item.occasion;
+        if (item.palette) briefState.palette = item.palette;
+        syncBriefUI();
+        document.getElementById('brief').scrollIntoView({ behavior: 'smooth' });
+        showToast('Ориентир подставлен в бриф');
+      });
+
+      // -------------------- ОТЗЫВЫ --------------------
+      function renderReviews() {
+        const grid = document.getElementById('reviews-grid');
+        grid.innerHTML = reviews.map(r => (
+          '<article class="bg-card border border-borderWarm rounded-2xl p-6 flex flex-col justify-between">' +
+          '<div><div class="flex items-center justify-between mb-3">' +
+          '<span class="font-serif text-4xl leading-none text-gold/70">“</span>' +
+          '<span class="text-gold text-[12px] tracking-widest">' + '★'.repeat(r.rating || 5) + '</span></div>' +
+          '<p class="text-[13.5px] leading-[1.7] text-taupe mb-6">' + r.text + '</p></div>' +
+          '<div class="pt-4 border-t border-borderSolid/70">' +
+          '<div class="font-serif text-lg text-espresso leading-none">' + r.name + '</div>' +
+          '<div class="text-[11.5px] text-taupe mt-1">' + r.occasion + '</div></div></article>'
+        )).join('');
+      }
+
+      // -------------------- БРИФ --------------------
+      function renderBriefPalettes() {
+        const wrap = document.getElementById('palette-chips');
+        wrap.innerHTML = PALETTES.map(p => {
+          const active = briefState.palette === p.id;
+          return '<button type="button" data-bp="' + p.id + '" class="flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left transition-colors ' + (active ? 'border-gold bg-goldSoft/65 text-espresso' : 'border-borderSolid bg-ivory text-taupe') + '">' +
+            '<span class="flex -space-x-1 shrink-0">' + p.colors.map(h => '<span class="w-3.5 h-3.5 rounded-full border border-card" style="background:' + h + '"></span>').join('') + '</span>' +
+            '<span class="text-[11px] font-medium leading-tight">' + p.id + '</span></button>';
+        }).join('');
+        wrap.querySelectorAll('[data-bp]').forEach(btn => {
+          btn.addEventListener('click', () => { briefState.palette = btn.dataset.bp; syncBriefUI(); });
+        });
+      }
+
+      function syncBriefUI() {
+        document.querySelectorAll('.service-chip').forEach(c => {
+          const a = briefState.services.indexOf(c.dataset.value) !== -1;
+          c.className = 'service-chip px-4 py-2.5 rounded-full text-[13px] border transition-colors ' + (a ? 'border-gold bg-goldSoft/65 text-espresso font-medium' : 'border-borderSolid bg-ivory text-taupe');
+        });
+        document.querySelectorAll('.occasion-chip').forEach(c => {
+          const a = briefState.occasion === c.dataset.value;
+          c.className = 'occasion-chip px-4 py-2 rounded-full text-[13px] border transition-colors ' + (a ? 'border-espresso bg-espresso text-ivory' : 'border-borderSolid bg-ivory text-taupe');
+        });
+        document.querySelectorAll('.channel-chip').forEach(c => {
+          const a = briefState.channel === c.dataset.value;
+          c.className = 'channel-chip px-3.5 py-2 rounded-full text-[12.5px] border transition-colors ' + (a ? 'border-gold bg-goldSoft/65 text-espresso font-medium' : 'border-borderSolid bg-ivory text-taupe');
+        });
+        renderBriefPalettes();
+
+        const labels = briefState.services.map(s => CATEGORY_LABELS[s] || s);
+        document.getElementById('summary-services').textContent = labels.length ? labels.join(', ') : 'Подберём вместе';
+        document.getElementById('summary-occasion').textContent = briefState.occasion;
+        document.getElementById('summary-palette-name').textContent = briefState.palette;
+        const pObj = PALETTES.find(p => p.id === briefState.palette) || PALETTES[0];
+        document.getElementById('summary-palette-dots').innerHTML = pObj.colors.map(h => '<span class="w-3 h-3 rounded-full border border-card" style="background:' + h + '"></span>').join('');
+        document.getElementById('summary-date').textContent = briefState.date ? briefState.date.split('-').reverse().join('.') : 'Не указана';
+        document.getElementById('summary-district').textContent = briefState.district || 'Омск';
+        document.getElementById('summary-channel').textContent = briefState.channel;
+
+        const refBadge = document.getElementById('brief-ref-badge');
+        const refRow = document.getElementById('summary-ref-row');
+        if (briefState.reference) {
+          refBadge.classList.remove('hidden'); refBadge.classList.add('flex');
+          document.getElementById('brief-ref-badge-title').textContent = briefState.reference;
+          refRow.classList.remove('hidden');
+          document.getElementById('summary-ref').textContent = briefState.reference;
+        } else {
+          refBadge.classList.add('hidden'); refBadge.classList.remove('flex');
+          refRow.classList.add('hidden');
+        }
+      }
+
+      document.querySelectorAll('.service-chip').forEach(c => c.addEventListener('click', () => {
+        const v = c.dataset.value;
+        const idx = briefState.services.indexOf(v);
+        if (idx === -1) briefState.services.push(v); else briefState.services.splice(idx, 1);
+        syncBriefUI();
+      }));
+      document.querySelectorAll('.occasion-chip').forEach(c => c.addEventListener('click', () => {
+        briefState.occasion = c.dataset.value; syncBriefUI();
+      }));
+      document.querySelectorAll('.channel-chip').forEach(c => c.addEventListener('click', () => {
+        briefState.channel = c.dataset.value; syncBriefUI();
+      }));
+      document.getElementById('brief-date').addEventListener('input', e => { briefState.date = e.target.value; syncBriefUI(); });
+      document.getElementById('brief-district').addEventListener('input', e => { briefState.district = e.target.value; syncBriefUI(); });
+      document.getElementById('brief-ref-clear').addEventListener('click', () => { briefState.reference = ''; syncBriefUI(); });
+
+      document.querySelectorAll('[data-service-preset]').forEach(btn => btn.addEventListener('click', () => {
+        const cat = btn.dataset.servicePreset;
+        if (briefState.services.indexOf(cat) === -1) briefState.services.push(cat);
+        syncBriefUI();
+        document.getElementById('brief').scrollIntoView({ behavior: 'smooth' });
+      }));
+      document.querySelectorAll('[data-occasion-preset]').forEach(btn => btn.addEventListener('click', () => {
+        briefState.occasion = btn.dataset.occasionPreset;
+        syncBriefUI();
+        document.getElementById('brief').scrollIntoView({ behavior: 'smooth' });
+      }));
+
+      document.getElementById('copy-phone-brief').addEventListener('click', () => copyToClipboard(settings.phoneRaw, 'Скопировано!'));
+      document.getElementById('copy-phone-footer').addEventListener('click', () => copyToClipboard(settings.phoneRaw, 'Скопировано!'));
+
+      document.getElementById('brief-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('brief-name').value.trim();
+        const contact = document.getElementById('brief-contact').value.trim();
+        const notes = document.getElementById('brief-notes').value.trim();
+        const err = document.getElementById('brief-error');
+
+        if (!name || !contact) {
+          err.textContent = 'Пожалуйста, укажите имя и телефон или контакт для связи.';
+          err.classList.remove('hidden');
+          return;
+        }
+        err.classList.add('hidden');
+
+        const labels = briefState.services.map(s => CATEGORY_LABELS[s] || s);
+        const rec = {
+          id: 'inq_' + Date.now(),
+          name, contact, notes,
+          services: labels,
+          occasion: briefState.occasion,
+          palette: briefState.palette,
+          date: briefState.date,
+          district: briefState.district,
+          channel: briefState.channel,
+          reference: briefState.reference,
+          status: 'Новая',
+          createdAt: Date.now()
+        };
+        inquiries.unshift(rec);
+        LS.set(LS_INQUIRIES, inquiries);
+        renderAdminInquiries();
+
+        lastBriefText = [
+          'Здравствуйте, Юлия! Хочу рассчитать проект в JuliaDoIt:',
+          '• Направления: ' + (labels.join(', ') || 'подберём вместе'),
+          '• Повод: ' + rec.occasion,
+          '• Палитра: ' + rec.palette,
+          rec.date ? '• Дата: ' + rec.date.split('-').reverse().join('.') : null,
+          rec.district ? '• Район / адрес: ' + rec.district : null,
+          rec.reference ? '• Ориентир: ' + rec.reference : null,
+          rec.notes ? '• Комментарий: ' + rec.notes : null,
+          '• Удобная связь: ' + rec.channel,
+          '',
+          'Имя: ' + name,
+          'Контакт: ' + contact
+        ].filter(Boolean).join('\n');
+
+        document.getElementById('brief-result-text').textContent = lastBriefText;
+        document.getElementById('brief-result').classList.remove('hidden');
+        document.getElementById('brief-copy-btn').onclick = () => copyToClipboard(lastBriefText, 'Текст заявки скопирован!');
+        showToast('Заявка сохранена!');
+      });
+
+      // -------------------- СЖАТИЕ ИЗОБРАЖЕНИЙ --------------------
+      function compressImageFile(file, maxSide, quality) {
+        maxSide = maxSide || 1200;
+        quality = quality || 0.78;
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+              let w = img.width, h = img.height;
+              if (Math.max(w, h) > maxSide) {
+                const ratio = maxSide / Math.max(w, h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve({ name: file.name, dataUrl: canvas.toDataURL('image/jpeg', quality) });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // -------------------- КАБИНЕТ ЮЛИИ --------------------
+      const adminModal = document.getElementById('admin-modal');
+      const pinScreen = document.getElementById('admin-pin-screen');
+      const workspace = document.getElementById('admin-workspace');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+
+      function openAdmin() {
+        const unlocked = SS.get(SS_ADMIN) === '1';
+        pinScreen.classList.toggle('hidden', unlocked);
+        workspace.classList.toggle('hidden', !unlocked);
+        logoutBtn.classList.toggle('hidden', !unlocked);
+        if (unlocked) {
+          syncSettingsForm();
+          renderAdminManage();
+          renderAdminInquiries();
+          renderAdminReviews();
+        }
+        adminModal.classList.add('open');
+      }
+      function closeAdmin() { adminModal.classList.remove('open'); }
+
+      document.querySelectorAll('[data-open-admin="true"]').forEach(b => b.addEventListener('click', openAdmin));
+      document.getElementById('admin-close-btn').addEventListener('click', closeAdmin);
+      adminModal.addEventListener('click', e => { if (e.target === adminModal) closeAdmin(); });
+
+      logoutBtn.addEventListener('click', () => {
+        SS.remove(SS_ADMIN);
+        closeAdmin();
+        showToast('Вы вышли из Кабинета Юлии');
+      });
+
+      document.getElementById('admin-pin-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const val = document.getElementById('admin-pin-input').value.trim();
+        if (val === String(settings.adminPin || '2026')) {
+          SS.set(SS_ADMIN, '1');
+          document.getElementById('admin-pin-error').classList.add('hidden');
+          document.getElementById('admin-pin-input').value = '';
+          pinScreen.classList.add('hidden');
+          workspace.classList.remove('hidden');
+          logoutBtn.classList.remove('hidden');
+          syncSettingsForm();
+          renderAdminManage();
+          renderAdminInquiries();
+          renderAdminReviews();
+          showToast('Добро пожаловать в Кабинет Юлии');
+        } else {
+          document.getElementById('admin-pin-error').classList.remove('hidden');
+        }
+      });
+
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.admin-tab').forEach(b => {
+            const a = b.dataset.tab === tab;
+            b.className = 'admin-tab shrink-0 px-4 py-2 rounded-full text-[12.5px] font-medium ' + (a ? 'bg-espresso text-ivory' : 'text-taupe hover:bg-card');
+          });
+          document.querySelectorAll('.admin-tab-panel').forEach(p => {
+            p.classList.toggle('hidden', p.id !== 'tab-' + tab);
+          });
+        });
+      });
+
+      // Загрузка фото
+      document.getElementById('upload-file-input').addEventListener('change', async e => {
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+        for (const f of files) {
+          try { uploadQueue.push(await compressImageFile(f)); } catch (err) {}
+        }
+        e.target.value = '';
+        renderUploadPreviews();
+      });
+
+      function renderUploadPreviews() {
+        const wrap = document.getElementById('upload-previews');
+        if (!uploadQueue.length) { wrap.classList.add('hidden'); return; }
+        wrap.classList.remove('hidden');
+        wrap.innerHTML = uploadQueue.map((item, idx) => (
+          '<div class="bg-card border border-borderWarm rounded-2xl p-2 flex items-center gap-3">' +
+          '<img src="' + item.dataUrl + '" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0" />' +
+          '<div class="text-[12px] text-espresso truncate flex-1">' + item.name + '</div>' +
+          '<button type="button" data-uq-rm="' + idx + '" class="w-7 h-7 rounded-full hover:bg-linen text-taupe">×</button></div>'
+        )).join('');
+        wrap.querySelectorAll('[data-uq-rm]').forEach(b => b.addEventListener('click', () => {
+          uploadQueue.splice(Number(b.dataset.uqRm), 1);
+          renderUploadPreviews();
+        }));
+      }
+
+      document.getElementById('upload-publish-btn').addEventListener('click', () => {
+        if (!uploadQueue.length) { showToast('Сначала выберите фото'); return; }
+        const category = document.getElementById('upload-category').value;
+        const title = document.getElementById('upload-title').value.trim() || CATEGORY_LABELS[category];
+        const palette = document.getElementById('upload-palette').value;
+        const description = document.getElementById('upload-desc').value.trim();
+        const pinned = document.getElementById('upload-pinned').checked;
+
+        uploadQueue.forEach((f, i) => {
+          customWorks.unshift({
+            id: 'cw_' + Date.now() + '_' + i,
+            title, category, palette, description,
+            imageData: f.dataUrl,
+            pinned, hidden: false,
+            isSvgStarter: false,
+            createdAt: Date.now() + i
+          });
+        });
+        LS.set(LS_WORKS, customWorks);
+        uploadQueue = [];
+        renderUploadPreviews();
+        document.getElementById('upload-title').value = '';
+        document.getElementById('upload-desc').value = '';
+        document.getElementById('upload-pinned').checked = false;
+        renderPortfolioTabs();
+        renderPortfolioGrid();
+        renderAdminManage();
+        showToast('Фотографии опубликованы!');
+      });
+
+      document.getElementById('toggle-hide-starters').addEventListener('change', e => {
+        settings.hideAllStarters = e.target.checked;
+        LS.set(LS_SETTINGS, settings);
+        renderPortfolioTabs();
+        renderPortfolioGrid();
+      });
+
+      function renderAdminManage() {
+        const toggle = document.getElementById('toggle-hide-starters');
+        if (toggle) toggle.checked = !!settings.hideAllStarters;
+        const list = document.getElementById('manage-list');
+        if (!list) return;
+        if (!customWorks.length) {
+          list.innerHTML = '<div class="text-center py-8 text-[13px] text-taupe bg-card border border-borderWarm rounded-2xl">Загруженных фото пока нет.</div>';
+          return;
+        }
+        list.innerHTML = customWorks.map(w => (
+          '<div class="bg-card border border-borderWarm rounded-2xl p-3 flex items-center gap-3">' +
+          '<img src="' + w.imageData + '" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0" />' +
+          '<div class="flex-1 min-w-0">' +
+          '<div class="text-[13.5px] font-medium text-espresso truncate">' + w.title + '</div>' +
+          '<div class="text-[11.5px] text-taupe">' + (CATEGORY_LABELS[w.category] || '') + (w.hidden ? ' · Скрыто' : '') + '</div></div>' +
+          '<button type="button" data-pin="' + w.id + '" class="w-8 h-8 rounded-full border ' + (w.pinned ? 'border-gold bg-goldSoft text-goldHover' : 'border-borderSolid text-taupe') + '">★</button>' +
+          '<button type="button" data-hide="' + w.id + '" class="px-2.5 h-8 rounded-full border border-borderSolid text-[11px] text-taupe">' + (w.hidden ? 'Пок.' : 'Скр.') + '</button>' +
+          '<button type="button" data-del="' + w.id + '" class="px-2.5 h-8 rounded-full border border-[#E6C5BE] text-[11px] text-[#8B3A2B]">Уд.</button></div>'
+        )).join('');
+
+        list.querySelectorAll('[data-pin]').forEach(b => b.addEventListener('click', () => {
+          const w = customWorks.find(x => x.id === b.dataset.pin);
+          if (w) { w.pinned = !w.pinned; LS.set(LS_WORKS, customWorks); renderPortfolioGrid(); renderAdminManage(); }
+        }));
+        list.querySelectorAll('[data-hide]').forEach(b => b.addEventListener('click', () => {
+          const w = customWorks.find(x => x.id === b.dataset.hide);
+          if (w) { w.hidden = !w.hidden; LS.set(LS_WORKS, customWorks); renderPortfolioTabs(); renderPortfolioGrid(); renderAdminManage(); }
+        }));
+        list.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
+          customWorks = customWorks.filter(x => x.id !== b.dataset.del);
+          LS.set(LS_WORKS, customWorks);
+          renderPortfolioTabs(); renderPortfolioGrid(); renderAdminManage();
+          showToast('Фото удалено');
+        }));
+      }
+
+      // Заявки
+      function renderAdminInquiries() {
+        const badge = document.getElementById('admin-inq-count');
+        const newCount = inquiries.filter(i => i.status === 'Новая').length;
+        if (badge) { badge.textContent = newCount; badge.classList.toggle('hidden', newCount === 0); }
+        const list = document.getElementById('admin-inquiries-list');
+        if (!list) return;
+        if (!inquiries.length) {
+          list.innerHTML = '<div class="text-center py-8 text-[13px] text-taupe bg-card border border-borderWarm rounded-2xl">Заявок с сайта пока нет.</div>';
+          return;
+        }
+        list.innerHTML = inquiries.map(inq => (
+          '<div class="bg-card border border-borderWarm rounded-2xl p-4 space-y-2">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="font-medium text-espresso">' + inq.name + ' · <span class="text-goldHover">' + inq.contact + '</span></div>' +
+          '<button type="button" data-inq-st="' + inq.id + '" class="px-2.5 py-0.5 rounded-full text-[11px] bg-goldSoft text-espresso">' + (inq.status || 'Новая') + '</button></div>' +
+          '<div class="text-[12.5px] text-taupe">' + (inq.services || []).join(', ') + ' · ' + (inq.occasion || '') + ' · ' + (inq.palette || '') + (inq.date ? ' · ' + inq.date : '') + '</div>' +
+          (inq.notes ? '<div class="text-[12.5px] text-espresso bg-ivory p-2.5 rounded-xl">' + inq.notes + '</div>' : '') +
+          '<div class="flex flex-wrap gap-2 pt-1">' +
+          '<a href="tel:' + (inq.contact || '').replace(/[^\d+]/g, '') + '" class="px-3 py-1.5 rounded-full border border-borderSolid text-[11.5px] text-espresso">Позвонить</a>' +
+          '<button type="button" data-inq-del="' + inq.id + '" class="px-3 py-1.5 rounded-full border border-[#E6C5BE] text-[11.5px] text-[#8B3A2B]">Удалить</button></div></div>'
+        )).join('');
+
+        list.querySelectorAll('[data-inq-st]').forEach(b => b.addEventListener('click', () => {
+          const item = inquiries.find(x => x.id === b.dataset.inqSt);
+          if (item) { item.status = item.status === 'Новая' ? 'В работе' : 'Новая'; LS.set(LS_INQUIRIES, inquiries); renderAdminInquiries(); }
+        }));
+        list.querySelectorAll('[data-inq-del]').forEach(b => b.addEventListener('click', () => {
+          inquiries = inquiries.filter(x => x.id !== b.dataset.inqDel);
+          LS.set(LS_INQUIRIES, inquiries);
+          renderAdminInquiries();
+        }));
+      }
+
+      // Отзывы
+      function renderAdminReviews() {
+        const list = document.getElementById('admin-reviews-list');
+        if (!list) return;
+        list.innerHTML = reviews.map(r => (
+          '<div class="bg-card border border-borderWarm rounded-2xl p-4 flex items-start justify-between gap-3">' +
+          '<div><div class="font-medium text-espresso">' + r.name + ' <span class="text-taupe font-normal text-[12px]">· ' + r.occasion + '</span></div>' +
+          '<p class="text-[13px] text-taupe mt-1">' + r.text + '</p></div>' +
+          '<button type="button" data-rdel="' + r.id + '" class="text-[12px] text-[#8B3A2B] shrink-0">Удалить</button></div>'
+        )).join('');
+        list.querySelectorAll('[data-rdel]').forEach(b => b.addEventListener('click', () => {
+          reviews = reviews.filter(x => x.id !== b.dataset.rdel);
+          LS.set(LS_REVIEWS, reviews);
+          renderReviews(); renderAdminReviews();
+        }));
+      }
+
+      document.getElementById('admin-review-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('rev-name').value.trim();
+        const occasion = document.getElementById('rev-occasion').value.trim();
+        const text = document.getElementById('rev-text').value.trim();
+        if (!name || !text) return;
+        reviews.unshift({ id: 'rv_' + Date.now(), name, occasion, text, rating: 5 });
+        LS.set(LS_REVIEWS, reviews);
+        e.target.reset();
+        renderReviews(); renderAdminReviews();
+        showToast('Отзыв добавлен!');
+      });
+
+      // Настройки
+      function syncSettingsForm() {
+        document.getElementById('set-phone').value = settings.phoneDisplay || '';
+        document.getElementById('set-max-phone').value = settings.maxPhoneRaw || '';
+        document.getElementById('set-max-url').value = settings.maxUrl || '';
+        document.getElementById('set-vk').value = settings.vkUrl || '';
+        document.getElementById('set-avito').value = settings.avitoUrl || '';
+        document.getElementById('set-gis').value = settings.gisUrl || '';
+      }
+
+      document.getElementById('settings-form').addEventListener('submit', e => {
+        e.preventDefault();
+        settings.phoneDisplay = document.getElementById('set-phone').value.trim() || DEFAULT_CONFIG.phoneDisplay;
+        settings.phoneRaw = settings.phoneDisplay.replace(/[^\d+]/g, '') || DEFAULT_CONFIG.phoneRaw;
+        settings.maxPhoneRaw = document.getElementById('set-max-phone').value.trim() || DEFAULT_CONFIG.maxPhoneRaw;
+        settings.maxPhoneDisplay = settings.phoneDisplay;
+        settings.maxUrl = document.getElementById('set-max-url').value.trim();
+        settings.vkUrl = document.getElementById('set-vk').value.trim();
+        settings.avitoUrl = document.getElementById('set-avito').value.trim();
+        settings.gisUrl = document.getElementById('set-gis').value.trim();
+        const newPin = document.getElementById('set-pin').value.trim();
+        if (/^\d{4}$/.test(newPin)) settings.adminPin = newPin;
+        LS.set(LS_SETTINGS, settings);
+        document.getElementById('set-pin').value = '';
+        applySettings();
+        showToast('Настройки сохранены!');
+      });
+
+      document.getElementById('settings-logo-input').addEventListener('change', async e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const res = await compressImageFile(f, 400, 0.85);
+        settings.logoSrc = res.dataUrl;
+        LS.set(LS_SETTINGS, settings);
+        renderLogos();
+        showToast('Логотип обновлён!');
+      });
+      document.getElementById('settings-logo-reset').addEventListener('click', () => {
+        settings.logoSrc = '';
+        LS.set(LS_SETTINGS, settings);
+        renderLogos();
+        showToast('Возвращён векторный логотип');
+      });
+
+      document.getElementById('backup-export-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify({ settings, customWorks, reviews, inquiries }, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'juliadoit-backup.json';
+        a.click();
+        showToast('Копия скачана');
+      });
+      document.getElementById('backup-import-input').addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (data.settings) { settings = Object.assign({}, DEFAULT_CONFIG, data.settings); LS.set(LS_SETTINGS, settings); }
+            if (Array.isArray(data.customWorks)) { customWorks = data.customWorks; LS.set(LS_WORKS, customWorks); }
+            if (Array.isArray(data.reviews)) { reviews = data.reviews; LS.set(LS_REVIEWS, reviews); }
+            if (Array.isArray(data.inquiries)) { inquiries = data.inquiries; LS.set(LS_INQUIRIES, inquiries); }
+            applySettings(); renderPortfolioTabs(); renderPortfolioGrid(); renderReviews(); renderAdminManage(); renderAdminInquiries(); renderAdminReviews();
+            showToast('Резервная копия загружена!');
+          } catch (err) {
+            showToast('Ошибка чтения JSON');
+          }
+        };
+        reader.readAsText(f);
+      });
+
+      // -------------------- МОБИЛЬНОЕ МЕНЮ И FAQ --------------------
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-menu-open');
+      const iconClose = document.getElementById('icon-menu-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+      }
+      menuToggle.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+      document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => setMobileMenu(false)));
+
+      document.querySelectorAll('.faq-trigger').forEach(btn => btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      }));
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeLightbox(); closeAdmin(); closeMaxModal(); }
+      });
+
+      // -------------------- МГНОВЕННАЯ ОТРИСОВКА --------------------
+      applySettings();
+      renderPortfolioTabs();
+      renderPortfolioGrid();
+      renderReviews();
+      syncBriefUI();
+    })();
+  </script>
+</body>
+</html>
